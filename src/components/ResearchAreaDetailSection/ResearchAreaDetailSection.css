@@ -1,0 +1,177 @@
+/* =====================================================================
+   Research Area detail sections
+   Mobile-first: base = phone (stacked, image first). Larger breakpoints
+   add the tablet spacing, then the laptop/desktop side-by-side + the
+   alternating (image-left / image-right) layout.
+
+   Image and text each take an equal half of the row via `flex: 1` (not
+   fixed px) so they never overflow the responsive container.
+   ===================================================================== */
+
+.raList {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 96px; /* phone gap between areas */
+}
+
+/* ---- Row (stacked on phone: image first, text second) ---- */
+.raRow {
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 32px;
+}
+
+.raImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 636 / 456;
+  object-fit: cover;
+  background-size: cover;
+  background-position: center;
+}
+
+.raText {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.raTitle {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 120%; /* phone */
+  letter-spacing: 0.02em;
+  color: #323232;
+}
+
+.raDescriptor {
+  margin: 0;
+  width: 100%;
+  font-family: var(--font-base);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 165%;
+  letter-spacing: 0.02em;
+  color: #6e6e6e;
+}
+
+.raParagraph {
+  margin: 0;
+  width: 100%;
+  font-family: var(--font-base);
+  font-size: 15px; /* phone */
+  font-weight: 400;
+  line-height: 175%;
+  letter-spacing: 0.01em;
+  color: #323232;
+}
+
+/* ---------------------------------------------------------------------
+   Tablet: 768px+
+   --------------------------------------------------------------------- */
+@media (min-width: 768px) {
+  .raList {
+    gap: 120px;
+  }
+
+  .raTitle {
+    line-height: 100%;
+  }
+
+  .raParagraph {
+    font-size: 16px;
+    line-height: 180%;
+    letter-spacing: 0.02em;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Laptop: 1024px+   (side-by-side + alternating sides)
+   --------------------------------------------------------------------- */
+@media (min-width: 1024px) {
+  .raList {
+    gap: 250px;
+  }
+
+  .raRow {
+    height: 429px;
+    flex-direction: row;
+    align-items: center;
+    gap: 48px;
+  }
+
+  /* Rows 2 & 4: text left, image right */
+  .raRow:nth-child(even) {
+    flex-direction: row-reverse;
+  }
+
+  .raImage {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+    height: 429px;
+    aspect-ratio: auto;
+  }
+
+  .raText {
+    flex: 1 1 0;
+    min-width: 0;
+    gap: 24px;
+  }
+
+  .raDescriptor {
+    font-size: 18px;
+    line-height: 173%;
+  }
+
+  .raParagraph {
+    font-size: 16px;
+    line-height: 208%;
+    letter-spacing: 0.02em;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Large Desktop: 1600px+
+   --------------------------------------------------------------------- */
+@media (min-width: 1600px) {
+  .raList {
+    gap: 300px;
+  }
+
+  .raRow {
+    height: 456px;
+  }
+
+  .raImage {
+    height: 456px;
+  }
+
+  .raText {
+    gap: 36px;
+  }
+
+  .raDescriptor {
+    /* narrower than the text column, per Figma */
+    width: 576px;
+    max-width: 100%;
+    font-size: 18px;
+    line-height: 173%;
+  }
+
+  .raParagraph {
+    font-size: 18px;
+    line-height: 196%;
+  }
+}

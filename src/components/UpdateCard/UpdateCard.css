@@ -1,0 +1,164 @@
+/* =====================================================================
+   UpdateCard
+   Renders as a full-card <a> (React Router Link).
+   Border grid pattern (no doubled borders) is applied by the parent
+   grid in RecentUpdates.css using :nth-child selectors.
+   ===================================================================== */
+
+.update-card {
+  /* Reset <a> defaults */
+  text-decoration: none;
+  color: inherit;
+
+  /* Card layout */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 48px;
+  box-sizing: border-box;
+  height: 480px;
+
+  /* Border — duplicates removed per-breakpoint in RecentUpdates.css */
+  border: 1px solid #a1a1a1;
+
+  /* Reveal: starts hidden; opacity/transform use stagger delay, hover props do not */
+  background: transparent;
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.55s ease,
+    transform 0.55s ease,
+    background 200ms ease,
+    border-color 200ms ease;
+  transition-delay: var(--card-delay, 0s), var(--card-delay, 0s), 0s, 0s;
+}
+
+.update-card--in {
+  opacity: 1;
+  transform: none;
+}
+
+.update-card:hover {
+  background: rgba(50, 50, 50, 0.035);
+  border-color: #777777;
+}
+
+.update-card:focus-visible {
+  outline: 2px solid #323232;
+  outline-offset: -3px;
+}
+
+/* ---- Top: date + title ---- */
+.update-card__top {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+.update-card__date {
+  font-family: var(--font-base);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0.02em;
+  color: #707070;
+}
+
+.update-card__title {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 150%;
+  letter-spacing: 0.01em;
+  color: var(--color-heading);
+}
+
+/* ---- Learn More ---- */
+.update-card__learn-more {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--color-heading);
+  font-family: var(--font-base);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 100%;
+  letter-spacing: 0.02em;
+  color: var(--color-heading);
+  overflow: hidden;
+}
+
+.update-card__learn-more::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 2px;
+  background: var(--color-heading);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms ease;
+}
+
+.update-card:hover .update-card__learn-more::after {
+  transform: scaleX(1);
+}
+
+.update-card__arrow {
+  flex: 0 0 auto;
+  transition: transform 220ms ease;
+}
+
+.update-card:hover .update-card__arrow {
+  transform: rotate(45deg);
+}
+
+/* ---- Tablet: shorter fixed height ---- */
+@media (max-width: 1023px) {
+  .update-card {
+    height: auto;
+    min-height: 320px;
+    padding: 36px;
+  }
+
+  .update-card__title {
+    font-size: 18px;
+  }
+}
+
+/* ---- Phone: compact padding ---- */
+@media (max-width: 767px) {
+  .update-card {
+    min-height: 280px;
+    padding: 28px 24px;
+  }
+
+  .update-card__title {
+    font-size: 17px;
+    line-height: 145%;
+  }
+
+  .update-card__learn-more {
+    font-size: 16px;
+  }
+}
+
+/* ---- Reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  .update-card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .update-card__arrow,
+  .update-card__learn-more::after {
+    transition: none;
+  }
+}

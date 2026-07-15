@@ -1,0 +1,242 @@
+/* =====================================================================
+   ArticleLayout — shared template for all lab update articles.
+   Typography mirrors the homepage scale:
+     date      → 18 px, color-text
+     heading   → 40 px, color-heading  (matches section headings)
+     body text → 18 px, line-height 200 %, color-text  (matches about/projects paragraphs)
+   ===================================================================== */
+
+.article {
+  padding-top: 164px;   /* clear the fixed header + generous breathing room */
+  padding-bottom: 140px;
+}
+
+/* Content column — max 1024 px, centred, with safe side gutters */
+.article__container {
+  width: min(1024px, calc(100% - 80px));
+  margin-inline: auto;
+}
+
+/* ---- Header block (date + title) ---- */
+.article__header {
+  padding-bottom: 52px;
+  border-bottom: 1px solid rgba(71, 71, 71, 0.15);
+  margin-bottom: 72px;
+}
+
+.article__date {
+  margin: 0 0 20px;
+  font-family: var(--font-base);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0.02em;
+  color: var(--color-text);
+}
+
+.article__heading {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 120%;
+  letter-spacing: 0.01em;
+  color: var(--color-heading);
+}
+
+/* ---- Paragraph ---- */
+.article__paragraph {
+  margin: 0 0 40px;
+  font-family: var(--font-base);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 200%;
+  letter-spacing: 0.02em;
+  color: var(--color-text);
+}
+
+.article__paragraph:last-child {
+  margin-bottom: 0;
+}
+
+/* ---- Bulleted list ---- */
+.article__list {
+  margin: 0 0 40px 28px;
+  padding: 0;
+  list-style: disc;
+}
+
+.article__list li {
+  font-family: var(--font-base);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 200%;
+  letter-spacing: 0.02em;
+  color: var(--color-text);
+  padding-left: 6px;
+}
+
+/* ---- Image block ---- */
+.article__figure {
+  margin: 64px 0;
+  display: flex;
+  justify-content: center;
+}
+
+.article__image {
+  /* Fill the full article container width (matches the 1024 px text column) */
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ---- Body element reveal (fade-up on scroll) ---- */
+.article__body > * {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+  transition-delay: var(--body-delay, 0s), var(--body-delay, 0s);
+}
+
+.article__body > *.a-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .article__body > * {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---- Inline link ---- */
+.article__link {
+  color: var(--color-heading);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: opacity 0.15s ease;
+}
+
+.article__link:hover {
+  opacity: 0.7;
+}
+
+/* ---- Closing divider (optional horizontal rule) ---- */
+.article__divider {
+  border: none;
+  border-top: 1px solid rgba(71, 71, 71, 0.15);
+  margin: 72px 0 0;
+}
+
+/* ---------------------------------------------------------------------
+   Large Desktop: 1600 px+
+   --------------------------------------------------------------------- */
+@media (min-width: 1600px) {
+  .article {
+    padding-top: 180px;
+    padding-bottom: 160px;
+  }
+
+  .article__heading {
+    font-size: 48px;
+  }
+
+  .article__date {
+    font-size: 20px;
+  }
+
+  .article__paragraph,
+  .article__list li {
+    font-size: 20px;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Tablet: 768 – 1023 px
+   --------------------------------------------------------------------- */
+@media (max-width: 1023px) {
+  .article {
+    padding-top: 144px;
+    padding-bottom: 100px;
+  }
+
+  .article__container {
+    width: calc(100% - 80px);
+  }
+
+  .article__header {
+    padding-bottom: 40px;
+    margin-bottom: 56px;
+  }
+
+  .article__date {
+    font-size: 17px;
+  }
+
+  .article__heading {
+    font-size: 36px;
+  }
+
+  .article__paragraph,
+  .article__list li {
+    font-size: 17px;
+    line-height: 180%;
+  }
+
+  .article__figure {
+    margin: 48px 0;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Phone: 0 – 767 px
+   --------------------------------------------------------------------- */
+@media (max-width: 767px) {
+  .article {
+    padding-top: 120px;
+    padding-bottom: 80px;
+  }
+
+  .article__container {
+    width: calc(100% - 48px);
+  }
+
+  .article__header {
+    padding-bottom: 32px;
+    margin-bottom: 44px;
+  }
+
+  .article__date {
+    font-size: 16px;
+    margin-bottom: 16px;
+  }
+
+  .article__heading {
+    font-size: 28px;
+    line-height: 130%;
+  }
+
+  .article__paragraph {
+    font-size: 16px;
+    line-height: 175%;
+    letter-spacing: 0.01em;
+    margin-bottom: 32px;
+  }
+
+  .article__list {
+    margin-left: 20px;
+    margin-bottom: 32px;
+  }
+
+  .article__list li {
+    font-size: 16px;
+    line-height: 175%;
+    letter-spacing: 0.01em;
+  }
+
+  .article__figure {
+    margin: 40px 0;
+  }
+}

@@ -1,0 +1,249 @@
+/* =====================================================================
+   Footer
+   Base values target the Laptop range (1024–1599px); larger and smaller
+   breakpoints override below. The 3 columns are equal flex shares, so
+   they resolve to 383.33px (laptop) / 440px (desktop) automatically.
+   ===================================================================== */
+
+.footer {
+  margin-top: 200px;
+  padding-bottom: 165px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 164px;
+}
+
+/* Full-viewport-width divider */
+.footer__divider {
+  width: 100vw;
+  height: 1px;
+  background: #979797;
+}
+
+/* ---- Content (3 columns) ----
+   Width/centring come from the shared .container (max 1150/1320,
+   centred with side gutters). Do not override its width here. */
+.footer__content {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+}
+
+.footer__col {
+  flex: 1 1 0;
+  min-width: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.footer__col--1 {
+  gap: 48px;
+  padding: 0 48px 48px 0;
+}
+
+.footer__col--2 {
+  gap: 24px;
+  padding: 0 48px 48px;
+}
+
+.footer__col--3 {
+  gap: 48px;
+  padding: 0 48px 48px;
+}
+
+/* ---- Shared headings ---- */
+.footer__heading {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 100%;
+  color: #232323;
+}
+
+/* ---- Column 1 ---- */
+.footer__logo-info {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.footer__logo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  display: block;
+}
+
+.footer__labname {
+  font-family: var(--font-base);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 100%;
+  color: var(--color-heading);
+}
+
+.footer__address {
+  margin: 0;
+  white-space: pre-line; /* keep the address line breaks */
+  font-family: var(--font-base);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 174%;
+  color: var(--color-text);
+}
+
+.footer__social {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.footer__social-icons {
+  display: flex;
+  gap: 12px;
+}
+
+.footer__social-link {
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  transition: transform 200ms ease, opacity 200ms ease;
+}
+
+.footer__social-link:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+.footer__social-link img {
+  display: block;
+  width: 36px;
+  height: 36px;
+}
+
+/* ---- Column 2: quick links ---- */
+.footer__links {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.footer__link {
+  width: fit-content;
+  font-family: var(--font-base);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 100%;
+  color: var(--color-text);
+  transition: color 200ms ease, transform 200ms ease;
+}
+
+.footer__link:hover {
+  color: var(--color-heading);
+  transform: translateX(4px);
+}
+
+/* ---- Column 3: contact ---- */
+.footer__block {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.footer__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer__phones {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer__phone-row {
+  gap: 8px;
+}
+
+.footer__icon {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  color: var(--color-text);
+}
+
+.footer__contact-text {
+  font-family: var(--font-base);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 100%;
+  color: var(--color-text);
+}
+
+.footer__email {
+  word-break: break-word;
+}
+
+/* ---------------------------------------------------------------------
+   Tablet: 768 – 1023px   (2-column grid; col 1 spans full width)
+   --------------------------------------------------------------------- */
+@media (max-width: 1023px) {
+  .footer {
+    gap: 96px;
+  }
+
+  .footer__content {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 64px 48px;
+    padding-bottom: 64px;
+  }
+
+  .footer__col {
+    padding: 0;
+  }
+
+  .footer__col--1 {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Phone: 0 – 767px   (single column)
+   --------------------------------------------------------------------- */
+@media (max-width: 767px) {
+  .footer {
+    gap: 72px;
+  }
+
+  .footer__content {
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+    padding-bottom: 56px;
+  }
+
+  .footer__col {
+    width: 100%;
+    padding: 0;
+  }
+
+  /* allow a long email to wrap safely */
+  .footer__row {
+    flex-wrap: wrap;
+  }
+
+  /* 18px text -> 16px on mobile */
+  .footer__heading,
+  .footer__labname,
+  .footer__address,
+  .footer__link,
+  .footer__contact-text {
+    font-size: 16px;
+  }
+}

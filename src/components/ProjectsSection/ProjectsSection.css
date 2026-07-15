@@ -1,0 +1,373 @@
+/* =====================================================================
+   Projects section
+   Base values target the Laptop range (1024–1599px); larger and smaller
+   breakpoints override below.
+   ===================================================================== */
+
+.projects {
+  /* 300px gap before this section (laptop/desktop) */
+  margin-top: 300px;
+}
+
+.projects__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 72px; /* header <-> list (laptop) */
+}
+
+/* ---------------------------------------------------------------------
+   Header
+   --------------------------------------------------------------------- */
+.projects__header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.projects__heading {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0.01em;
+  color: var(--color-heading);
+}
+
+.projects__subtext {
+  margin: 0;
+  width: 100%;
+  font-family: var(--font-base);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 200%;
+  letter-spacing: 0.02em;
+  color: var(--color-text);
+}
+
+/* ---------------------------------------------------------------------
+   Project list & dividers
+   The list gap is split as top/bottom padding on each row, with a 1px
+   border between rows — so the divider sits centred in the gap.
+   --------------------------------------------------------------------- */
+.projects__list {
+  --row-gap: 72px;
+  display: flex;
+  flex-direction: column;
+}
+
+.projects__row {
+  padding-block: calc(var(--row-gap) / 2);
+}
+
+.projects__row + .projects__row {
+  border-top: 1px solid #979797;
+}
+
+.projects__row:first-child {
+  padding-top: 0;
+}
+
+.projects__row:last-child {
+  padding-bottom: 0;
+}
+
+/* ---------------------------------------------------------------------
+   Project row (laptop base): image | title col | description col
+   Widths are flexible so narrow laptops never overflow; at full
+   container width the proportions match the Figma px values.
+   --------------------------------------------------------------------- */
+.projects__row {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.projects__image {
+  flex: 0 0 335px;
+  width: 335px;
+  height: 246px;
+  object-fit: cover;
+  display: block;
+}
+
+.projects__content {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+}
+
+.projects__title-col {
+  flex: 1 1 0; /* 50% of content (laptop) */
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.projects__title {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0.01em;
+  color: var(--color-heading);
+}
+
+.projects__desc-col {
+  flex: 1 1 0; /* 50% of content (laptop) */
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.projects__desc {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 200%;
+  letter-spacing: 0.02em;
+  color: var(--color-text);
+}
+
+/* ---- Learn More link ---- */
+.projects__learn-more {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: fit-content;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--color-heading);
+  opacity: 0;
+  font-family: var(--font-base);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 100%;
+  letter-spacing: 0.02em;
+  color: var(--color-heading);
+}
+
+/* Underline that grows left -> right on hover */
+.projects__learn-more::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 2px;
+  background: var(--color-heading);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 250ms ease;
+}
+
+.projects__learn-more:hover::after {
+  transform: scaleX(1);
+}
+
+.projects__learn-arrow {
+  flex: 0 0 auto;
+  width: 12px;
+  height: 12px;
+  transition: transform 250ms ease;
+}
+
+.projects__learn-more:hover .projects__learn-arrow {
+  transform: rotate(45deg); /* ↗ -> → */
+}
+
+/* ---------------------------------------------------------------------
+   Bottom button
+   --------------------------------------------------------------------- */
+.projects__footer {
+  display: flex;
+  justify-content: center;
+}
+
+.projects__button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  width: 269px;
+  height: 44px;
+  padding: 10px 24px;
+  background: var(--color-heading);
+  color: #ffffff;
+  font-family: var(--font-base);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 100%;
+  letter-spacing: 0.02em;
+  transition: opacity 0.15s ease;
+}
+
+.projects__button:hover {
+  opacity: 0.9;
+}
+
+.projects__button-icon {
+  flex: 0 0 auto;
+}
+
+/* ---------------------------------------------------------------------
+   Large Desktop: 1600px+
+   image 429x315 | title 429 | desc 462  (total 1320)
+   --------------------------------------------------------------------- */
+@media (min-width: 1600px) {
+  .projects__inner {
+    gap: 96px;
+  }
+
+  .projects__list {
+    --row-gap: 96px;
+  }
+
+  .projects__image {
+    flex-basis: 429px;
+    width: 429px;
+    height: 315px;
+  }
+
+  .projects__content {
+    align-items: flex-start;
+  }
+
+  .projects__title-col {
+    flex-grow: 429; /* 429 / 891 of the content area */
+    align-items: center;
+  }
+
+  .projects__desc-col {
+    flex-grow: 462; /* 462 / 891 of the content area */
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Tablet: 768 – 1023px
+   Image full width on top; title + description below in two columns.
+   --------------------------------------------------------------------- */
+@media (max-width: 1023px) {
+  .projects {
+    margin-top: 180px;
+  }
+
+  .projects__inner {
+    gap: 56px;
+  }
+
+  .projects__list {
+    --row-gap: 56px;
+  }
+
+  .projects__row {
+    flex-direction: column;
+    align-items: stretch;
+    height: auto;
+    gap: 24px;
+  }
+
+  .projects__image {
+    flex: none;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 429 / 315;
+  }
+
+  .projects__content {
+    width: 100%;
+    flex-direction: row;
+    gap: 24px;
+  }
+
+  .projects__title-col {
+    justify-content: flex-start;
+  }
+
+  .projects__title {
+    font-size: 24px;
+  }
+
+  .projects__desc {
+    font-size: 17px;
+    line-height: 180%;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Phone: 0 – 767px   (everything stacked)
+   --------------------------------------------------------------------- */
+@media (max-width: 767px) {
+  .projects {
+    margin-top: 120px;
+  }
+
+  .projects__inner {
+    gap: 40px;
+  }
+
+  .projects__heading {
+    font-size: 32px;
+    line-height: 110%;
+  }
+
+  .projects__list {
+    --row-gap: 40px;
+  }
+
+  .projects__row {
+    gap: 24px;
+  }
+
+  .projects__content {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .projects__title-col {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .projects__title {
+    font-size: 24px;
+  }
+
+  .projects__desc-col {
+    width: 100%;
+    gap: 20px;
+  }
+
+  .projects__subtext {
+    font-size: 16px;
+  }
+
+  .projects__desc {
+    font-size: 16px;
+    line-height: 175%;
+    letter-spacing: 0.01em;
+  }
+
+  .projects__learn-more {
+    font-size: 16px;
+  }
+
+  .projects__footer {
+    justify-content: flex-start;
+  }
+
+  .projects__button {
+    width: 100%;
+    max-width: 269px;
+    font-size: 16px;
+  }
+}

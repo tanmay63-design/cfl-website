@@ -1,0 +1,234 @@
+/* =====================================================================
+   Professor Message section
+   Base values target the Laptop range (1024–1599px); larger and smaller
+   breakpoints override below. This section has its own (narrower) max
+   width — 1050px laptop / 1100px desktop — centred on the page.
+   ===================================================================== */
+
+.profmsg {
+  margin-top: 230px;
+}
+
+.profmsg__inner {
+  /* min() keeps a 40px gutter so it never overflows on narrow laptops */
+  width: min(1050px, calc(100% - 80px));
+  margin-inline: auto;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 48px;
+}
+
+/* ---- Image (first) ---- */
+.profmsg__image {
+  flex: 0 0 424px;
+  width: 424px;
+  height: 488px;
+  object-fit: cover;
+  display: block;
+}
+
+/* ---- Content column (second) ---- */
+.profmsg__content {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 36px;
+}
+
+.profmsg__heading {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0.01em;
+  color: var(--color-heading);
+}
+
+/* ---- Quote card ---- */
+.profmsg__card {
+  margin: 0;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 24px;
+  background: #ede7dc;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.profmsg__quote-icon {
+  flex: 0 0 auto;
+  width: 48px;
+  height: 48px;
+  color: #1c1b1f;
+}
+
+.profmsg__quote {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 200%;
+  letter-spacing: 0.02em;
+  color: var(--color-text);
+}
+
+.profmsg__name {
+  width: 100%;
+  font-family: var(--font-base);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 100%;
+  letter-spacing: 0.02em;
+  text-align: right;
+  font-style: normal;
+  color: #000000;
+}
+
+/* ---- Button ---- */
+.profmsg__button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  width: 190px;
+  height: 44px;
+  padding: 10px 24px;
+  background: var(--color-heading);
+  color: #ffffff;
+  font-family: var(--font-base);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 100%;
+  letter-spacing: 0.02em;
+  transition: opacity 0.15s ease;
+}
+
+.profmsg__button:hover {
+  opacity: 0.9;
+}
+
+.profmsg__button-icon {
+  flex: 0 0 auto;
+  transition: transform 250ms ease;
+}
+
+.profmsg__button:hover .profmsg__button-icon {
+  transform: rotate(45deg); /* ↗ -> → */
+}
+
+/* ---------------------------------------------------------------------
+   Large Desktop: 1600px+
+   --------------------------------------------------------------------- */
+@media (min-width: 1600px) {
+  .profmsg__inner {
+    width: min(1100px, calc(100% - 80px));
+    gap: 73px;
+  }
+
+  .profmsg__image {
+    flex-basis: 450px;
+    width: 450px;
+    height: 518px;
+  }
+
+  .profmsg__heading {
+    font-size: 36px;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Tablet: 768 – 1023px   (stack: image first, content second)
+   --------------------------------------------------------------------- */
+@media (max-width: 1023px) {
+  .profmsg {
+    margin-top: 180px;
+  }
+
+  .profmsg__inner {
+    width: 100%;
+    box-sizing: border-box;
+    padding-inline: 40px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 48px;
+  }
+
+  .profmsg__image {
+    flex: none;
+    width: 100%;
+    max-width: 520px;
+    height: auto;
+    aspect-ratio: 450 / 518;
+  }
+
+  .profmsg__content {
+    width: 100%;
+    gap: 32px;
+  }
+
+  .profmsg__heading {
+    font-size: 32px;
+  }
+
+  .profmsg__quote {
+    font-size: 17px;
+    line-height: 180%;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Phone: 0 – 767px
+   --------------------------------------------------------------------- */
+@media (max-width: 767px) {
+  .profmsg {
+    margin-top: 120px;
+  }
+
+  .profmsg__inner {
+    padding-inline: 20px;
+    gap: 36px;
+  }
+
+  .profmsg__image {
+    max-width: none;
+  }
+
+  .profmsg__content {
+    gap: 28px;
+  }
+
+  .profmsg__heading {
+    font-size: 30px;
+    line-height: 110%;
+  }
+
+  .profmsg__card {
+    padding: 20px;
+    gap: 22px;
+  }
+
+  .profmsg__quote-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .profmsg__quote {
+    font-size: 16px;
+    line-height: 175%;
+    letter-spacing: 0.01em;
+  }
+
+  .profmsg__name {
+    font-size: 16px;
+  }
+
+  .profmsg__button {
+    font-size: 16px;
+  }
+}

@@ -1,0 +1,99 @@
+/* =====================================================================
+   Team content: stacked category sections, each with a heading row and
+   a responsive card grid. Base values target the Laptop range; other
+   breakpoints override below.
+
+   The "important layout behavior" (professor alone left; PhD 4+1; staff
+   4-up; interns 2 left) all falls out of a plain CSS grid + auto-flow —
+   no manually hardcoded rows.
+   ===================================================================== */
+
+.teamContent {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 96px;
+}
+
+/* ---- Category ---- */
+.teamCategory {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 48px;
+}
+
+.teamCategory__head {
+  width: 100%;
+  height: 70px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 0;
+  border-bottom: 1px solid #000000;
+}
+
+.teamCategory__dot {
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #323232;
+}
+
+.teamCategory__title {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 100%;
+  letter-spacing: 0.02em;
+  color: #323232;
+}
+
+/* ---- Card grid (laptop base: 4 columns) ---- */
+.teamGrid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 36px;
+}
+
+/* ---------------------------------------------------------------------
+   Large Desktop: 1600px+
+   --------------------------------------------------------------------- */
+@media (min-width: 1600px) {
+  .teamGrid {
+    gap: 48px;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Tablet: 768 – 1023px   (2 columns)
+   --------------------------------------------------------------------- */
+@media (max-width: 1023px) {
+  .teamContent {
+    gap: 80px;
+  }
+
+  .teamGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 36px;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Phone: 0 – 767px   (single column)
+   --------------------------------------------------------------------- */
+@media (max-width: 767px) {
+  .teamContent {
+    gap: 72px;
+  }
+
+  .teamGrid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}

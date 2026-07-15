@@ -1,0 +1,437 @@
+/* =====================================================================
+   Contact info: a connected, bordered stack of blocks —
+   Address+Map, Call+Mail, Form, Hiring.
+   Base values target the Laptop range (1024–1599px); larger and smaller
+   breakpoints override below. Split rows use flex proportions (not fixed
+   px widths) so they never overflow the responsive container.
+   ===================================================================== */
+
+.contact {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Shared pieces ------------------------------------------------------- */
+.contact__icon {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.contact__title {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0.01em;
+  color: #323232;
+}
+
+.contact__body {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 196%;
+  letter-spacing: 0.02em;
+  color: #323232;
+  /* Long emails/URLs wrap instead of overflowing. `anywhere` breaks only
+     when a word would overflow — it does NOT force per-character wrapping
+     the way `word-break: break-word` does. */
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------------------
+   Address + Map block (full border)
+   --------------------------------------------------------------------- */
+.contact__addressBlock {
+  width: 100%;
+  min-height: 935px;
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  border: 1px solid #9f9f9f;
+}
+
+.contact__addressRow {
+  width: 100%;
+  height: 316px;
+  display: flex;
+  flex-direction: row;
+  gap: 48px;
+}
+
+.contact__addressCol {
+  flex: 418 1 0; /* laptop proportion; equal on desktop */
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 36px;
+}
+
+.contact__officeImg {
+  flex: 588 1 0;
+  min-width: 0;
+  height: 316px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.contact__map {
+  width: 100%;
+  height: 475px;
+  background: rgba(200, 200, 200, 0.2);
+}
+
+.contact__map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ---------------------------------------------------------------------
+   Call + Mail row (two cards; top border shared with the block above)
+   --------------------------------------------------------------------- */
+.contact__contactRow {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+}
+
+.contact__card {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 326px;
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 36px;
+  border-style: solid;
+  border-color: #9f9f9f;
+}
+
+.contact__card--call {
+  border-width: 0 1px 1px 1px;
+}
+
+.contact__card--mail {
+  border-width: 0 1px 1px 0;
+}
+
+/* ---------------------------------------------------------------------
+   Form block
+   --------------------------------------------------------------------- */
+.contact__formBlock {
+  width: 100%;
+  min-height: 940px;
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 48px;
+  border-width: 0 1px 1px 1px;
+  border-style: solid;
+  border-color: #9f9f9f;
+}
+
+.contact__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.contact__form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.contact__fields {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.contact__field {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contact__label {
+  font-family: var(--font-base);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 196%;
+  letter-spacing: 0.02em;
+  color: #323232;
+}
+
+/* Red asterisk marking a required field */
+.contact__req {
+  color: #d0021b;
+}
+
+/* Resume email in the hiring block */
+.contact__resumeEmail {
+  font-weight: 500;
+  text-decoration: underline;
+  color: #000000;
+}
+
+.contact__input {
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  border: 1px solid #d3d3d3;
+  background: transparent;
+  font-family: var(--font-base);
+  font-size: 18px;
+  color: #323232;
+}
+
+.contact__textarea {
+  width: 100%;
+  height: 248px;
+  padding: 16px;
+  border: 1px solid #d3d3d3;
+  background: transparent;
+  font-family: var(--font-base);
+  font-size: 18px;
+  color: #323232;
+  resize: vertical;
+}
+
+.contact__input::placeholder,
+.contact__textarea::placeholder {
+  color: #9f9f9f;
+}
+
+.contact__sendBtn {
+  width: 133px;
+  height: 44px;
+  padding: 10px 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  background: #323232;
+  border: none;
+  color: #ffffff;
+  font-family: var(--font-base);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 100%;
+  letter-spacing: 0.02em;
+}
+
+.contact__sendArrow {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  color: #ffffff;
+  transition: transform 250ms ease;
+}
+
+.contact__sendBtn:hover .contact__sendArrow {
+  transform: rotate(45deg); /* ↗ -> → */
+}
+
+.contact__sendBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.contact__feedback {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 150%;
+}
+
+.contact__feedback--success {
+  color: #2a7a2a;
+}
+
+.contact__feedback--error {
+  color: #c0392b;
+}
+
+/* ---------------------------------------------------------------------
+   Hiring block
+   --------------------------------------------------------------------- */
+.contact__hiringBlock {
+  width: 100%;
+  min-height: 432px;
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 48px;
+  border-width: 0 1px 1px 1px;
+  border-style: solid;
+  border-color: #9f9f9f;
+}
+
+.contact__hiringContent {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+/* ---------------------------------------------------------------------
+   Large Desktop: 1600px+
+   --------------------------------------------------------------------- */
+@media (min-width: 1600px) {
+  .contact__icon {
+    width: 64px;
+    height: 64px;
+  }
+
+  /* Equal halves on desktop (588 / 588) */
+  .contact__addressCol,
+  .contact__officeImg {
+    flex: 1 1 0;
+  }
+
+  .contact__contactRow .contact__card {
+    min-height: 342px;
+  }
+
+  .contact__formBlock {
+    min-height: 956px;
+  }
+
+  .contact__hiringBlock {
+    min-height: 448px;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Tablet: 768 – 1023px   (stack the split rows)
+   --------------------------------------------------------------------- */
+@media (max-width: 1023px) {
+  .contact__addressBlock {
+    min-height: 0;
+    padding: 36px;
+  }
+
+  .contact__addressRow {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .contact__addressCol {
+    flex: none;
+    width: 100%;
+  }
+
+  .contact__officeImg {
+    flex: none;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 588 / 316;
+  }
+
+  .contact__map {
+    height: 420px;
+  }
+
+  .contact__contactRow {
+    flex-direction: column;
+    /* Pull the row up so its first card's top border overlaps the address
+       block's bottom border (single 1px seam, not 2px). */
+    margin-top: -1px;
+  }
+
+  .contact__card {
+    width: 100%;
+    min-height: 280px;
+    border: 1px solid #9f9f9f;
+  }
+
+  /* Overlap each stacked card's top border with the previous one so the
+     Call/Mail seam stays 1px while every card keeps a full 1px border. */
+  .contact__card + .contact__card {
+    margin-top: -1px;
+  }
+
+  .contact__formBlock {
+    min-height: 0;
+    padding: 36px;
+  }
+
+  .contact__hiringBlock {
+    min-height: 0;
+    padding: 36px;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Phone: 0 – 767px
+   --------------------------------------------------------------------- */
+@media (max-width: 767px) {
+  .contact__icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .contact__title {
+    font-size: 32px;
+  }
+
+  .contact__body {
+    font-size: 16px;
+    line-height: 175%;
+    letter-spacing: 0.01em;
+  }
+
+  .contact__addressBlock {
+    padding: 24px;
+    gap: 36px;
+  }
+
+  .contact__addressRow {
+    gap: 32px;
+  }
+
+  .contact__map {
+    height: 360px;
+  }
+
+  .contact__card {
+    padding: 24px;
+    gap: 28px;
+  }
+
+  .contact__formBlock {
+    padding: 24px;
+  }
+
+  .contact__input {
+    font-size: 16px;
+  }
+
+  .contact__textarea {
+    height: 220px;
+    font-size: 16px;
+  }
+
+  .contact__hiringBlock {
+    padding: 24px;
+  }
+}

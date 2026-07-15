@@ -1,0 +1,150 @@
+/* =====================================================================
+   About section
+   Base values target the Laptop range (1024–1599px); larger and smaller
+   breakpoints override below.
+   ===================================================================== */
+
+.about {
+  /* Gap between the end of Hero and the start of About.
+     230px on laptop/desktop, reduced on tablet/phone (set below). */
+  margin-top: 230px;
+}
+
+.about__inner {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 137px;
+}
+
+/* ---- Text column ---- */
+.about__text {
+  flex: 0 0 437px; /* fixed width, does not grow or shrink */
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.about__heading {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0.02em;
+  color: var(--color-heading);
+}
+
+.about__paragraph {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 200%;
+  letter-spacing: 0.02em;
+  color: var(--color-text);
+}
+
+/* Highlighted lead name within the paragraph */
+.about__name {
+  font-weight: 600;
+  color: #141414;
+}
+
+/* ---- Image ----
+   Laptop: 575 x 428. The media box may shrink on narrow laptops; the
+   image caps at 100% of that box and crops via object-fit (no overflow). */
+.about__media {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin: 0;
+}
+
+.about__image {
+  display: block;
+  width: 575px;
+  height: 428px;
+  max-width: 100%;
+  object-fit: cover;
+}
+
+/* ---------------------------------------------------------------------
+   Large Desktop: 1600px+   (image 709 x 455)
+   --------------------------------------------------------------------- */
+@media (min-width: 1600px) {
+  .about__image {
+    width: 709px;
+    height: 455px;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Tablet: 768 – 1023px   (stack: text first, image second)
+   --------------------------------------------------------------------- */
+@media (max-width: 1023px) {
+  .about {
+    margin-top: 140px;
+  }
+
+  .about__inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 48px;
+  }
+
+  .about__text {
+    flex: initial;
+    width: 100%;
+    max-width: 620px;
+    gap: 20px;
+  }
+
+  .about__heading {
+    font-size: 36px;
+  }
+
+  .about__paragraph {
+    font-size: 17px;
+    line-height: 180%;
+  }
+
+  .about__media {
+    width: 100%;
+  }
+
+  .about__image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 575 / 428;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Phone: 0 – 767px
+   --------------------------------------------------------------------- */
+@media (max-width: 767px) {
+  .about {
+    margin-top: 96px;
+  }
+
+  .about__inner {
+    gap: 36px;
+  }
+
+  .about__text {
+    max-width: none;
+    gap: 18px;
+  }
+
+  .about__heading {
+    font-size: 32px;
+    line-height: 100%;
+  }
+
+  .about__paragraph {
+    font-size: 16px;
+    line-height: 175%;
+    letter-spacing: 0.01em;
+  }
+}

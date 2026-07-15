@@ -1,0 +1,413 @@
+/* =====================================================================
+   Recent Updates / Knowledge Base section
+   Base values target the Laptop range (1024–1599px); larger and smaller
+   breakpoints override below.
+   ===================================================================== */
+
+.ru {
+  margin-top: 320px;
+}
+
+.ru__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 64px;
+}
+
+/* ---------------------------------------------------------------------
+   Header
+   --------------------------------------------------------------------- */
+.ru__header {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+.ru__text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.ru__heading {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0.01em;
+  color: var(--color-heading);
+}
+
+.ru__subtext {
+  margin: 0;
+  max-width: 779px;
+  font-family: var(--font-base);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 200%;
+  letter-spacing: 0.02em;
+  color: var(--color-text);
+}
+
+/* ---- View All button ---- */
+.ru__view-all {
+  flex: 0 0 auto;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  width: 157px;
+  height: 44px;
+  padding: 10px 24px;
+  background: var(--color-heading);
+  color: #ffffff;
+  font-family: var(--font-base);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 100%;
+  letter-spacing: 0.02em;
+  transition: opacity 0.15s ease;
+}
+
+.ru__view-all:hover {
+  opacity: 0.9;
+}
+
+.ru__view-all-icon {
+  flex: 0 0 auto;
+  transition: transform 250ms ease;
+}
+
+.ru__view-all:hover .ru__view-all-icon {
+  transform: rotate(45deg);
+}
+
+/* ---------------------------------------------------------------------
+   Main: left nav + cards row
+   --------------------------------------------------------------------- */
+.ru__main {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  height: 480px;
+}
+
+/* ---- Left navigation ---- */
+.ru__nav {
+  flex: 0 0 288px;
+  width: 288px;
+  height: 480px;
+  padding-right: 48px;
+  box-sizing: border-box;
+}
+
+.ru__nav-links {
+  width: 240px;
+  display: flex;
+  flex-direction: column;
+}
+
+.ru__nav-link {
+  height: 42px;
+  padding: 12px 24px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  background: none;
+  border: none;
+  border-bottom: 1px solid transparent;
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--font-base);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0.03em;
+  color: #9d9d9d;
+}
+
+.ru__nav-link--active {
+  font-weight: 600;
+  color: var(--color-heading);
+  border-bottom: 1px solid #000000;
+}
+
+/* ---- Cards row ---- */
+.ru__cards {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 480px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.ru__card {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 480px;
+  padding: 48px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+  border: 1px solid #a1a1a1;
+}
+
+/* Shared vertical borders (laptop+ only) */
+@media (min-width: 1024px) {
+  .ru__card:not(:first-child) {
+    border-left-width: 0;
+  }
+}
+
+.ru__card-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ru__date {
+  font-family: var(--font-base);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 100%;
+  color: #707070;
+}
+
+/* Article title — replaces the old body text */
+.ru__card-heading {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 150%;
+  letter-spacing: 0.01em;
+  color: var(--color-heading);
+}
+
+/* ---- Learn More link ---- */
+.ru__learn-more {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: fit-content;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--color-heading);
+  font-family: var(--font-base);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 100%;
+  letter-spacing: 0.02em;
+  color: var(--color-heading);
+}
+
+.ru__learn-more::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 2px;
+  background: var(--color-heading);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 250ms ease;
+}
+
+.ru__learn-more:hover::after {
+  transform: scaleX(1);
+}
+
+.ru__learn-arrow {
+  flex: 0 0 auto;
+  width: 12px;
+  height: 12px;
+  transition: transform 250ms ease;
+}
+
+.ru__learn-more:hover .ru__learn-arrow {
+  transform: rotate(45deg);
+}
+
+/* ---------------------------------------------------------------------
+   Large Desktop: 1600px+
+   --------------------------------------------------------------------- */
+@media (min-width: 1600px) {
+  .ru__heading {
+    font-size: 40px;
+  }
+
+  .ru__nav {
+    flex-basis: 360px;
+    width: 360px;
+    padding-right: 96px;
+  }
+
+  .ru__nav-links {
+    width: 264px;
+  }
+
+  .ru__nav-link {
+    letter-spacing: 0.02em;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Tablet: 768 – 1023px
+   --------------------------------------------------------------------- */
+@media (max-width: 1023px) {
+  .ru {
+    margin-top: 180px;
+  }
+
+  .ru__inner {
+    gap: 48px;
+  }
+
+  .ru__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 32px;
+  }
+
+  .ru__heading {
+    font-size: 40px;
+  }
+
+  .ru__subtext {
+    width: 100%;
+    max-width: none;
+    font-size: 16px;
+    line-height: 175%;
+  }
+
+  /* Main stacks; nav becomes horizontal tabs */
+  .ru__main {
+    flex-direction: column;
+    height: auto;
+    gap: 32px;
+  }
+
+  .ru__nav {
+    flex: none;
+    width: 100%;
+    height: auto;
+    padding-right: 0;
+  }
+
+  .ru__nav-links {
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .ru__nav-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ru__nav-link {
+    min-width: max-content;
+  }
+
+  /* Cards: 2-column grid; third card spans full width */
+  .ru__cards {
+    width: 100%;
+    height: auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0;
+  }
+
+  .ru__card {
+    width: 100%;
+    height: 360px;
+    padding: 32px;
+    border: 1px solid #a1a1a1;
+  }
+
+  .ru__card:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+
+  .ru__card-heading {
+    font-size: 18px;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Phone: 0 – 767px
+   --------------------------------------------------------------------- */
+@media (max-width: 767px) {
+  .ru {
+    margin-top: 120px;
+  }
+
+  .ru__header {
+    gap: 28px;
+  }
+
+  .ru__view-all {
+    font-size: 16px;
+  }
+
+  .ru__heading {
+    font-size: 32px;
+    line-height: 110%;
+  }
+
+  .ru__main {
+    gap: 32px;
+  }
+
+  .ru__nav {
+    padding: 0;
+  }
+
+  .ru__nav-link {
+    min-width: max-content;
+    padding: 12px 18px;
+    font-size: 14px;
+  }
+
+  /* Cards stack in a single column */
+  .ru__cards {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ru__card {
+    width: 100%;
+    height: auto;
+    min-height: 320px;
+    padding: 28px;
+    border: 1px solid #a1a1a1;
+  }
+
+  .ru__date {
+    font-size: 15px;
+  }
+
+  .ru__card-heading {
+    font-size: 17px;
+    line-height: 145%;
+  }
+
+  .ru__learn-more {
+    font-size: 16px;
+  }
+}

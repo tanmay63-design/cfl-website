@@ -1,0 +1,175 @@
+/* =====================================================================
+   Hero
+   Column layout: text block stacked above a full-width image.
+   Base values target the Laptop range (1024–1599px); larger and
+   smaller breakpoints override below.
+   ===================================================================== */
+
+.hero {
+  /* Visual gap from the header down to the hero (≈ Figma top:267px) */
+  margin-top: 150px;
+}
+
+.hero__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 64px; /* space between text block and image */
+}
+
+/* ---- Text block ---- */
+.hero__text {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.hero__eyebrow {
+  margin: 0;
+  font-size: 42px;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0.01em;
+  color: var(--color-heading);
+}
+
+.hero__heading {
+  position: relative;
+  margin: 0;
+  font-size: 90px;
+  font-weight: 600;
+  line-height: 100%;
+  letter-spacing: 0.01em;
+
+  /* --- Image-filled text ---------------------------------------------
+     Two stacked backgrounds, both clipped to the glyphs:
+       1) a 38% black layer (the "semi-transparent overlay")
+       2) the hero image
+     `background-blend-mode: multiply` darkens the image with the black
+     layer (≈38% darker), matching the subdued Figma look.
+     The image is sized to 100% of the heading width (= the container /
+     hero-image width), so it renders at the same scale as the photo
+     below and appears to continue through the letters. */
+  background-image: linear-gradient(rgba(0, 0, 0, 0.38), rgba(0, 0, 0, 0.38)),
+    url('../../assets/Hero section image.jpg');
+  background-size: 100% 100%, 100% auto;
+  background-position: center, center;
+  background-repeat: no-repeat, no-repeat;
+  background-blend-mode: multiply;
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Accessibility fallback: if background-clip:text is unsupported,
+   show the heading as solid dark text instead of invisible text. */
+@supports not (
+  (-webkit-background-clip: text) or (background-clip: text)
+) {
+  .hero__heading {
+    background: none;
+    color: var(--color-heading);
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+.hero__subtext {
+  margin: 0;
+  max-width: var(--content-desktop);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 150%;
+  letter-spacing: 0.02em;
+  color: var(--color-text);
+}
+
+/* ---- Image ----
+   Width follows the container; a fixed aspect-ratio (1320:709, which
+   equals 1150:617.69) keeps the proportions identical at every size
+   and prevents bad cropping or overflow. */
+.hero__media {
+  margin: 0;
+}
+
+.hero__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1320 / 743;
+  object-fit: cover;
+}
+
+/* ---------------------------------------------------------------------
+   Large Desktop: 1600px+
+   --------------------------------------------------------------------- */
+@media (min-width: 1600px) {
+  .hero__eyebrow {
+    font-size: 52px;
+  }
+
+  .hero__heading {
+    font-size: 120px;
+  }
+
+  .hero__subtext {
+    font-size: 24px;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Tablet: 768 – 1023px
+   --------------------------------------------------------------------- */
+@media (max-width: 1023px) {
+  .hero {
+    margin-top: 96px;
+  }
+
+  .hero__inner {
+    gap: 48px;
+  }
+
+  .hero__eyebrow {
+    font-size: 34px;
+  }
+
+  .hero__heading {
+    font-size: clamp(56px, 8vw, 76px);
+  }
+
+  .hero__subtext {
+    font-size: 18px;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Phone: 0 – 767px
+   --------------------------------------------------------------------- */
+@media (max-width: 767px) {
+  .hero {
+    margin-top: 72px;
+  }
+
+  .hero__inner {
+    gap: 36px;
+  }
+
+  .hero__text {
+    gap: 18px;
+  }
+
+  .hero__eyebrow {
+    font-size: 28px;
+    letter-spacing: 0.01em;
+  }
+
+  .hero__heading {
+    font-size: clamp(44px, 14vw, 64px);
+    letter-spacing: 0.01em;
+  }
+
+  .hero__subtext {
+    font-size: 16px;
+    letter-spacing: 0.01em;
+  }
+}

@@ -1,0 +1,93 @@
+/* =====================================================================
+   Contact Us page
+   Heading block + contact info, stacked in normal flow. The global
+   .container supplies the responsive content width and side padding.
+   Base values target the Laptop range (1024–1599px).
+   ===================================================================== */
+
+.contactPage__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  /* Gap between the heading block and the main content. */
+  gap: 84px;
+  /* Top spacing to match the rest of the page system. */
+  margin-top: 175px;
+  /* Bottom breathing room before the footer. */
+  margin-bottom: 200px;
+}
+
+/* ---------------------------------------------------------------------
+   Heading block
+   --------------------------------------------------------------------- */
+.contactPage__title-block {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.contactPage__title {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: 52px;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0.01em;
+  color: #323232;
+}
+
+.contactPage__subtitle {
+  margin: 0;
+  width: 100%;
+  max-width: 900px;
+  font-family: var(--font-base);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 200%;
+  letter-spacing: 0.02em;
+  color: #474747;
+}
+
+/* ---------------------------------------------------------------------
+   Tablet: 768 – 1023px
+   --------------------------------------------------------------------- */
+@media (max-width: 1023px) {
+  .contactPage__inner {
+    gap: 64px;
+    margin-top: 96px;
+    margin-bottom: 140px;
+  }
+
+  .contactPage__title {
+    font-size: 42px;
+  }
+
+  .contactPage__subtitle {
+    font-size: 16px;
+    line-height: 175%;
+    max-width: 100%;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Phone: 0 – 767px
+   --------------------------------------------------------------------- */
+@media (max-width: 767px) {
+  .contactPage__inner {
+    gap: 48px;
+    margin-top: 72px;
+    margin-bottom: 110px;
+  }
+
+  .contactPage__title {
+    font-size: 34px;
+    line-height: 110%;
+  }
+
+  .contactPage__subtitle {
+    font-size: 16px;
+    line-height: 175%;
+  }
+}

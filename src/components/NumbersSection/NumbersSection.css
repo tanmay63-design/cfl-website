@@ -1,0 +1,327 @@
+/* =====================================================================
+   Numbers / stats section (full-bleed band)
+   Base values target the Laptop range (1024–1599px); larger and smaller
+   breakpoints override below.
+   ===================================================================== */
+
+/* =====================================================================
+   [GSAP SCROLL INTERACTION — wrapper styles]
+   .numbers-scroll-wrapper is the full-bleed ScrollTrigger pin target.
+   It owns the top spacing and the full-width breakout that previously
+   lived directly on .numbers.
+
+   To remove the scroll animation:
+     • Delete this entire block (up to [END GSAP wrapper]).
+     • Delete the two @media blocks immediately below that add min-height
+       and overflow to the wrapper.
+     • Restore `width: 100vw`, `margin-left: calc(50% - 50vw)`, and
+       `margin-top: 250px` on .numbers.
+     • Restore `margin-top` overrides in the tablet and phone blocks below.
+   ===================================================================== */
+.numbers-scroll-wrapper {
+  /* Full-bleed: same breakout technique .numbers previously used.       */
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  box-sizing: border-box;
+
+  /* Top spacing moved from .numbers. */
+  margin-top: 250px;
+
+  /* Flex centres the animated .numbers card horizontally and vertically. */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* [GSAP] Desktop: reserve the section's full final height so the card
+   has space to expand into, and clip any horizontal overflow during
+   the width animation. */
+@media (min-width: 1024px) {
+  .numbers-scroll-wrapper {
+    min-height: 497px;
+    overflow: hidden;
+  }
+}
+
+@media (min-width: 1600px) {
+  .numbers-scroll-wrapper {
+    min-height: 677px;
+  }
+}
+/* [END GSAP wrapper] ================================================= */
+
+/* =====================================================================
+   Core section styles.
+   width / margin-left / margin-top previously here have moved to
+   .numbers-scroll-wrapper above so GSAP can animate the section's
+   dimensions independently of its containing context.
+   ===================================================================== */
+.numbers {
+  width: 100%;          /* fills wrapper; GSAP overrides with px on desktop */
+  box-sizing: border-box;
+  position: relative;   /* stacking context for .numbers__bg */
+
+  /* Dark background always visible — the photo layer (.numbers__bg) fades
+     in on top of this via GSAP. Matches the general tone of the photo. */
+  background-color: #0f0f0f;
+
+  min-height: 497px;
+  padding: 119px 40px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 96px;
+
+  color: #ffffff;
+  text-align: center;
+}
+
+/* =====================================================================
+   [GSAP SCROLL INTERACTION — background image layer]
+   The dark background colour lives on .numbers so it is always visible.
+   Only the photo lives here so GSAP can fade just the image in as the
+   section expands. The gradient overlay travels with the photo.
+   To remove: delete this rule, remove `background-color` from .numbers,
+   and restore the full background-image declaration directly on .numbers.
+   ===================================================================== */
+.numbers__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  /* Photo + subtle overlay — faded in by GSAP */
+  background-image: linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.12),
+      rgba(0, 0, 0, 0.12)
+    ),
+    url('../../assets/numbers section.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+/* [END GSAP background layer] ======================================== */
+
+/* ---- Top text ---- */
+.numbers__text {
+  position: relative; /* sit above .numbers__bg (z-index 0) */
+  z-index: 1;
+  margin: 0;
+  width: 100%;
+  max-width: 1072px;
+  font-family: var(--font-base);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0.01em;
+  text-align: center;
+  color: #ffffff;
+}
+
+/* ---- Stats row ----
+   space-between approximates the 160px gap at full width and shrinks
+   gracefully on narrow laptops so the row never overflows. */
+.numbers__stats {
+  position: relative; /* sit above .numbers__bg (z-index 0) */
+  z-index: 1;
+  width: 100%;
+  max-width: 1072px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.numbers__stat {
+  flex: 0 0 250px;
+  width: 250px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 49px;
+}
+
+.numbers__number {
+  font-family: var(--font-base);
+  font-size: 64px;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+}
+
+.numbers__label {
+  font-family: var(--font-base);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0.01em;
+  text-align: center;
+  color: #ffffff;
+}
+
+/* ---------------------------------------------------------------------
+   Large Desktop: 1600px+
+   --------------------------------------------------------------------- */
+@media (min-width: 1600px) {
+  .numbers {
+    min-height: 677px;
+    padding-block: 120px;
+  }
+
+  .numbers__text {
+    font-size: 36px;
+  }
+
+  .numbers__number {
+    font-size: 72px;
+  }
+
+  .numbers__label {
+    font-size: 24px;
+  }
+}
+
+/* =====================================================================
+   [GSAP SCROLL INTERACTION — desktop overrides]
+   These rules neutralise the Reveal (.rv) and TextAnimate (.ta__word /
+   .ta-block) CSS animations within the numbers section on desktop so
+   that GSAP owns those properties without fighting CSS transitions or
+   @keyframes.
+
+   Why: .rv starts at opacity 0 (CSS) and transitions to 1 when
+   IntersectionObserver adds .rv--in. .ta__word starts at opacity 0 and
+   runs a blur keyframe on .ta--in. Both would conflict with GSAP's
+   autoAlpha tween. Resetting them to visible + disabling transitions /
+   animations here lets GSAP set autoAlpha: 0 via inline style before
+   the first paint and control the reveal exclusively.
+
+   The higher specificity (.numbers-scroll-wrapper .numbers .rv) beats
+   the generic .rv / .ta rules without needing !important.
+
+   Delete this entire block to restore the original CSS-only animations.
+   ===================================================================== */
+@media (min-width: 1024px) {
+  /* GSAP sets explicit width/height; min-height would fight that. */
+  .numbers-scroll-wrapper .numbers {
+    min-height: 0;
+  }
+
+  /* Disable Reveal CSS transition — GSAP tweens opacity and y cleanly. */
+  .numbers-scroll-wrapper .numbers .rv {
+    opacity: 1;        /* un-hide from .rv default; GSAP re-hides via inline */
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+
+  /* TextAnimate words: make them visible at the CSS level so GSAP can
+     control visibility through the parent element's autoAlpha alone. */
+  .numbers-scroll-wrapper .numbers .ta__word {
+    opacity: 1;
+    filter: none;
+  }
+
+  /* Prevent the blur-in @keyframe from running when .ta--in is added
+     (IntersectionObserver fires as section enters viewport; GSAP controls
+     the parent's visibility so the animation would be invisible anyway,
+     but suppressing it avoids unnecessary GPU compositing). */
+  .numbers-scroll-wrapper .numbers .ta--in .ta__word {
+    animation: none;
+  }
+
+  .numbers-scroll-wrapper .numbers .ta-block.ta--in {
+    animation: none;
+  }
+}
+/* [END GSAP desktop overrides] ======================================= */
+
+/* ---------------------------------------------------------------------
+   Tablet: 768 – 1023px
+   --------------------------------------------------------------------- */
+@media (max-width: 1023px) {
+  /* [GSAP] margin-top moved from .numbers to .numbers-scroll-wrapper */
+  .numbers-scroll-wrapper {
+    margin-top: 180px;
+  }
+
+  .numbers {
+    min-height: 520px;
+    height: auto;
+    padding: 96px 40px;
+    gap: 64px;
+  }
+
+  .numbers__text {
+    font-size: 28px;
+    max-width: 700px;
+  }
+
+  .numbers__stats {
+    max-width: 760px;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 48px;
+  }
+
+  .numbers__stat {
+    flex: 0 0 200px;
+    width: 200px;
+    gap: 32px;
+  }
+
+  .numbers__number {
+    font-size: 56px;
+  }
+
+  .numbers__label {
+    font-size: 18px;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Phone: 0 – 767px
+   --------------------------------------------------------------------- */
+@media (max-width: 767px) {
+  /* [GSAP] margin-top moved from .numbers to .numbers-scroll-wrapper */
+  .numbers-scroll-wrapper {
+    margin-top: 120px;
+  }
+
+  .numbers {
+    min-height: 620px;
+    padding: 80px 20px;
+    gap: 56px;
+  }
+
+  .numbers__text {
+    font-size: 24px;
+    line-height: 120%;
+    width: 100%;
+  }
+
+  .numbers__stats {
+    flex-direction: column;
+    align-items: center;
+    gap: 48px;
+  }
+
+  .numbers__stat {
+    flex: 0 0 auto;
+    width: 100%;
+    gap: 20px;
+  }
+
+  .numbers__number {
+    font-size: 52px;
+  }
+
+  .numbers__label {
+    font-size: 16px;
+  }
+}

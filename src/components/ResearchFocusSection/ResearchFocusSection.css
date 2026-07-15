@@ -1,0 +1,406 @@
+/* =====================================================================
+   Research Focus section
+   Base values target the Laptop range (1024–1599px); larger and smaller
+   breakpoints override below.
+   ===================================================================== */
+
+.research {
+  /* 300px gap between the About section and this one */
+  margin-top: 300px;
+}
+
+.research__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 72px; /* heading block <-> cards (laptop) */
+}
+
+/* ---------------------------------------------------------------------
+   Header
+   --------------------------------------------------------------------- */
+.research__header {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+.research__text {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.research__heading {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0.01em;
+  color: var(--color-heading);
+}
+
+.research__subtext {
+  margin: 0;
+  max-width: 720px;
+  font-family: var(--font-base);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 200%;
+  letter-spacing: 0.02em;
+  color: var(--color-text);
+}
+
+/* ---- Learn More button ---- */
+.research__button {
+  flex: 0 0 auto;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  width: 190px;
+  height: 44px;
+  padding: 10px 24px;
+  background: var(--color-heading);
+  color: #ffffff;
+  font-family: var(--font-base);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 100%;
+  letter-spacing: 0.02em;
+  transition: opacity 0.15s ease;
+}
+
+.research__button:hover {
+  opacity: 0.9;
+}
+
+.research__button-icon {
+  flex: 0 0 auto;
+}
+
+/* =====================================================================
+   4-card grid
+   Two cards per row. Card order drives the visual split via
+   :nth-child(odd|even):
+     - odd  (cards 1 & 3): gradient A, larger description
+     - even (cards 2 & 4): gradient B, smaller description
+   Base values = Laptop (1024–1599px); other breakpoints override.
+   ===================================================================== */
+.researchCardsGrid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 64px; /* laptop row/column gap */
+  width: 100%;
+}
+
+.researchCard {
+  position: relative;
+  /* Two per row within the (bounded) container; shrinks instead of
+     overflowing on narrow laptops. 32px = half of the 64px gap. */
+  flex: 1 1 calc(50% - 32px);
+  min-width: 0;
+  height: 346px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: 18px;
+  overflow: hidden; /* clip the zoomed image to the card */
+  cursor: pointer;
+  color: #ffffff;
+}
+
+/* Background image layer — the only thing that scales on hover. */
+.researchCardImage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform 350ms ease;
+  will-change: transform;
+}
+
+/* Gradient overlay (stays put while the image zooms). */
+.researchCardOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.researchCard:nth-child(odd) .researchCardOverlay {
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0) 21.15%,
+    #000000 89.42%
+  );
+}
+
+.researchCard:nth-child(even) .researchCardOverlay {
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0) 35.1%,
+    #000000 87.98%
+  );
+}
+
+/* Text content sits above the image + gradient. */
+.researchCardContent {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  transition: transform 350ms ease;
+}
+
+.researchCardTitleRow {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 152px;
+  width: 100%;
+}
+
+.researchCardTitle {
+  margin: 0;
+  font-family: var(--font-base);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 100%;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+}
+
+/* Arrow: points top-right, rotates to horizontal (→) on card hover. */
+.researchCardArrow {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  color: #ffffff;
+  transition: transform 250ms ease;
+}
+
+.researchCardDesc {
+  margin: 0;
+  width: 495px;
+  max-width: 100%;
+  font-family: var(--font-base);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 173%;
+  letter-spacing: 0.02em;
+  color: #c8c8c8;
+}
+
+.researchCard--urban-utilities .researchCardDesc {
+  white-space: pre-line;
+}
+
+/* ---- Hover: premium, subtle ---- */
+.researchCard:hover .researchCardImage {
+  transform: scale(1.06);
+}
+
+.researchCard:hover .researchCardContent {
+  transform: translateY(-2px);
+}
+
+.researchCard:hover .researchCardArrow {
+  transform: rotate(45deg); /* ↗ -> → */
+}
+
+/* ---------------------------------------------------------------------
+   Laptop only (1024–1599px): Urban Utilities keeps a narrower
+   description so it doesn't stretch to the full 495px.
+   --------------------------------------------------------------------- */
+@media (min-width: 1024px) and (max-width: 1599px) {
+  .researchCard--urban-utilities .researchCardDesc {
+    width: 426px;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Large Desktop: 1600px+   (cards 624 x 426, gaps 72px)
+   --------------------------------------------------------------------- */
+@media (min-width: 1600px) {
+  .research__inner {
+    gap: 96px;
+  }
+
+  .research__subtext {
+    max-width: 779px;
+  }
+
+  .researchCardsGrid {
+    gap: 72px;
+  }
+
+  .researchCard {
+    flex-basis: calc(50% - 36px); /* 36px = half of the 72px gap */
+    height: 426px;
+    gap: 24px;
+  }
+
+  .researchCardContent {
+    gap: 24px;
+  }
+
+  /* All four card descriptions share 16px on large desktop */
+  .researchCardDesc {
+    width: 576px;
+    font-size: 16px;
+    line-height: 173%;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Tablet: 768 – 1023px   (header stacks; 2-up grid)
+   --------------------------------------------------------------------- */
+@media (max-width: 1023px) {
+  .research {
+    margin-top: 180px;
+  }
+
+  .research__inner {
+    gap: 56px;
+  }
+
+  .research__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 32px;
+  }
+
+  .research__heading {
+    font-size: 42px;
+  }
+
+  .research__subtext {
+    width: 100%;
+    max-width: 700px;
+  }
+
+  .researchCardsGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+  }
+
+  .researchCard {
+    height: 340px;
+    padding: 22px;
+  }
+
+  .researchCardTitleRow {
+    width: 100%;
+    gap: 16px;
+  }
+
+  .researchCardTitle {
+    font-size: 22px;
+    line-height: 110%;
+  }
+
+  .researchCardDesc {
+    width: 100%;
+    font-size: 15px;
+    line-height: 165%;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Phone: 0 – 767px   (single column)
+   --------------------------------------------------------------------- */
+@media (max-width: 767px) {
+  .research {
+    margin-top: 120px;
+  }
+
+  .research__inner {
+    gap: 40px;
+  }
+
+  .research__header {
+    gap: 28px;
+  }
+
+  .research__heading {
+    font-size: 32px;
+    line-height: 110%;
+  }
+
+  .research__subtext {
+    font-size: 16px;
+    line-height: 175%;
+  }
+
+  .research__button {
+    width: auto;
+    height: 42px;
+    font-size: 16px;
+  }
+
+  .researchCardsGrid {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .researchCard {
+    /* Column flex here makes flex-basis control the main (vertical) axis,
+       which would override the size; reset it so the box below wins. */
+    flex: 0 0 auto;
+    height: auto;
+    aspect-ratio: 1 / 1; /* square: height follows the full-width */
+    padding: 20px;
+    gap: 18px;
+  }
+
+  .researchCardTitleRow {
+    width: 100%;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .researchCardTitle {
+    font-size: 18px;
+    line-height: 115%;
+    max-width: calc(100% - 40px);
+  }
+
+  .researchCardDesc {
+    width: 100%;
+    font-size: 14px;
+    line-height: 165%;
+    letter-spacing: 0.01em;
+  }
+
+  .researchCardArrow {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Reduced motion: keep the layout, drop the movement.
+   --------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .researchCardImage,
+  .researchCardContent,
+  .researchCardArrow {
+    transition: none;
+  }
+
+  .researchCard:hover .researchCardImage,
+  .researchCard:hover .researchCardContent {
+    transform: none;
+  }
+}

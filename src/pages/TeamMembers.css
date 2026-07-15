@@ -1,0 +1,93 @@
+/* =====================================================================
+   Team Members page
+   Heading block + team sections, stacked in normal flow. The global
+   .container supplies the responsive content width and side padding.
+   Base values target the Laptop range (1024–1599px).
+   ===================================================================== */
+
+.teamPage__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  /* Gap between the heading block and the team content. */
+  gap: 48px;
+  /* Top spacing matches the Projects / Research Areas page system. */
+  margin-top: 175px;
+  /* Bottom breathing room before the footer. */
+  margin-bottom: 200px;
+}
+
+/* ---------------------------------------------------------------------
+   Heading block
+   --------------------------------------------------------------------- */
+.teamPage__title-block {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.teamPage__title {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: 52px;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0.01em;
+  color: #323232;
+}
+
+.teamPage__subtitle {
+  margin: 0;
+  width: 100%;
+  max-width: 900px;
+  font-family: var(--font-base);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 200%;
+  letter-spacing: 0.02em;
+  color: #474747;
+}
+
+/* ---------------------------------------------------------------------
+   Tablet: 768 – 1023px
+   --------------------------------------------------------------------- */
+@media (max-width: 1023px) {
+  .teamPage__inner {
+    gap: 56px;
+    margin-top: 96px;
+    margin-bottom: 140px;
+  }
+
+  .teamPage__title {
+    font-size: 42px;
+  }
+
+  .teamPage__subtitle {
+    font-size: 16px;
+    line-height: 175%;
+    max-width: 100%;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Phone: 0 – 767px
+   --------------------------------------------------------------------- */
+@media (max-width: 767px) {
+  .teamPage__inner {
+    gap: 48px;
+    margin-top: 72px;
+    margin-bottom: 110px;
+  }
+
+  .teamPage__title {
+    font-size: 34px;
+    line-height: 110%;
+  }
+
+  .teamPage__subtitle {
+    font-size: 16px;
+    line-height: 175%;
+  }
+}

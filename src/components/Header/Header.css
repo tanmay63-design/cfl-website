@@ -1,0 +1,219 @@
+/* =====================================================================
+   Header
+   Desktop/Laptop: horizontal flex, logo left, nav right.
+   ===================================================================== */
+
+.header {
+  /* Top margin: 36px desktop, reduced to 32px on phone (set below) */
+  margin-top: 36px;
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 52px;
+}
+
+/* ---- Logo ---- */
+.header__logo {
+  display: block;
+  flex: 0 0 auto;
+}
+
+.header__logo img {
+  display: block;
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+}
+
+/* ---- Navigation ---- */
+.header__nav-list {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+}
+
+.header__nav-list a {
+  /* Column flex holds the visible label + an invisible bold "ghost"
+     so the item always reserves the semi-bold width and never shifts
+     the layout on hover. */
+  display: inline-flex;
+  flex-direction: column;
+  font-family: var(--font-base);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0.02em;
+  text-align: center;
+  color: var(--color-nav);
+  white-space: nowrap;
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+.header__nav-list a::after {
+  content: attr(data-label);
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+/* Hover / active route: semi-bold, darker color, underlined */
+.header__nav-list a:hover,
+.header__nav-list a.active {
+  font-weight: 600;
+  color: #1a1a1a;
+  text-decoration-color: currentColor;
+}
+
+/* ---- Hamburger (phone only) ---- */
+.header__menu-btn {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  background: none;
+  border: none;
+}
+
+.header__menu-btn span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-nav);
+  border-radius: 2px;
+  transform-origin: center;
+  transition: transform 200ms ease, opacity 200ms ease;
+}
+
+/* Hamburger -> X when open (gap 5px + 2px bars = 7px shift) */
+.header__menu-btn[aria-expanded='true'] span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.header__menu-btn[aria-expanded='true'] span:nth-child(2) {
+  opacity: 0;
+}
+
+.header__menu-btn[aria-expanded='true'] span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ---------------------------------------------------------------------
+   Mobile dropdown menu (phone only)
+   --------------------------------------------------------------------- */
+.header__mobile-menu {
+  display: none; /* shown only on phone when open */
+}
+
+.header__menu-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.14);
+}
+
+.header__menu-item {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 12px;
+  background: #f8f5ef;
+  border: 1px solid #a0a0a0;
+  /* No transition: pressed/active state must appear instantly on touch */
+}
+
+/* Shared borders: items after the first drop their top border */
+.header__menu-list li:not(:first-child) .header__menu-item {
+  border-top-width: 0;
+}
+
+.header__menu-text {
+  font-family: var(--font-base);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0.02em;
+  color: #474747;
+}
+
+.header__menu-arrow {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  color: #474747;
+}
+
+/* Clicked / active state: inverse colors */
+.header__menu-item:hover,
+.header__menu-item:active {
+  background: #474747;
+}
+
+.header__menu-item:hover .header__menu-text,
+.header__menu-item:active .header__menu-text,
+.header__menu-item:hover .header__menu-arrow,
+.header__menu-item:active .header__menu-arrow {
+  color: #f8f5ef;
+}
+
+/* ---------------------------------------------------------------------
+   Tablet: 768 – 1023px
+   --------------------------------------------------------------------- */
+@media (max-width: 1023px) {
+  .header__logo img {
+    width: 48px;
+    height: 48px;
+  }
+
+  .header__nav-list {
+    gap: 28px;
+  }
+
+  .header__nav-list a {
+    font-size: 16px;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Phone: 0 – 767px
+   Hide desktop nav, show hamburger, smaller logo, smaller top margin.
+   --------------------------------------------------------------------- */
+@media (max-width: 767px) {
+  .header {
+    margin-top: 32px;
+  }
+
+  .header__logo img {
+    width: 44px;
+    height: 44px;
+  }
+
+  .header__nav {
+    display: none;
+  }
+
+  .header__menu-btn {
+    display: flex;
+  }
+
+  /* Full-width dropdown (container gives the 24px side padding) */
+  .header__mobile-menu--open {
+    display: block;
+    margin-top: 16px;
+  }
+}
