@@ -1,5 +1,5 @@
 import ArticleLayout from '../components/ArticleLayout/ArticleLayout.jsx'
-import sparc from '../assets/sparc.jpg'
+import sparc from '../assets/sparc.webp'
 
 function SparcWorkshop2026() {
   return (

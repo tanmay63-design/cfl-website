@@ -50,7 +50,7 @@
      hero-image width), so it renders at the same scale as the photo
      below and appears to continue through the letters. */
   background-image: linear-gradient(rgba(0, 0, 0, 0.38), rgba(0, 0, 0, 0.38)),
-    url('../../assets/Hero section image.jpg');
+    url('../../assets/Hero section image.webp');
   background-size: 100% 100%, 100% auto;
   background-position: center, center;
   background-repeat: no-repeat, no-repeat;

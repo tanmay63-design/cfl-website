@@ -1,6 +1,6 @@
 import ArticleLayout from '../components/ArticleLayout/ArticleLayout.jsx'
-import hod1 from '../assets/hod_1.jpg'
-import hod2 from '../assets/hod_2.jpg'
+import hod1 from '../assets/hod_1.webp'
+import hod2 from '../assets/hod_2.webp'
 
 function ProfPanditAppointments() {
   return (

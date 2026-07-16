@@ -1,4 +1,4 @@
-import aboutImage from '../../assets/About Section Image.jpg'
+import aboutImage from '../../assets/About Section Image.webp'
 import TextAnimate from '../TextAnimate/TextAnimate.jsx'
 import Reveal from '../Reveal/Reveal.jsx'
 import './AboutSection.css'

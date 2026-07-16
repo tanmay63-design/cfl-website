@@ -1,4 +1,4 @@
-import heroImage from '../../assets/Hero section image.jpg'
+import heroImage from '../../assets/Hero section image.webp'
 import TextAnimate from '../TextAnimate/TextAnimate.jsx'
 import Reveal from '../Reveal/Reveal.jsx'
 import './Hero.css'

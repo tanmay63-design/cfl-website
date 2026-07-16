@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
-import logo from '../../assets/logo.jpg'
+import logo from '../../assets/logo.webp'
 import './Header.css'
 
 const NAV_ITEMS = [

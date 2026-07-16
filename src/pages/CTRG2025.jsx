@@ -1,7 +1,7 @@
 import ArticleLayout from '../components/ArticleLayout/ArticleLayout.jsx'
-import ctrg from '../assets/ctrg.jpg'
-import firstPhoto from '../assets/first_photo.jpg'
-import secondPhoto from '../assets/second_photo.jpg'
+import ctrg from '../assets/ctrg.webp'
+import firstPhoto from '../assets/first_photo.webp'
+import secondPhoto from '../assets/second_photo.webp'
 
 function CTRG2025() {
   return (

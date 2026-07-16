@@ -1,6 +1,6 @@
 import ArticleLayout from '../components/ArticleLayout/ArticleLayout.jsx'
 import inventive1 from '../assets/inventive_1.jpg'
-import inventive2 from '../assets/inventive_2.jpg'
+import inventive2 from '../assets/inventive_2.webp'
 
 function IInvenTiv2026() {
   return (

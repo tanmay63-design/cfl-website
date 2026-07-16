@@ -1,6 +1,6 @@
 import ArticleLayout from '../components/ArticleLayout/ArticleLayout.jsx'
-import rise1 from '../assets/rise_1.jpg'
-import rise2 from '../assets/rise_2.jpg'
+import rise1 from '../assets/rise_1.webp'
+import rise2 from '../assets/rise_2.webp'
 
 function RiseConclave2025() {
   return (

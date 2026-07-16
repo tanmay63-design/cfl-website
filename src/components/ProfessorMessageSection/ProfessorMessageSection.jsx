@@ -1,4 +1,4 @@
-import professor from '../../assets/professor.jpg'
+import professor from '../../assets/professor.webp'
 import './ProfessorMessageSection.css'
 
 /* Editable content — swap these later. */

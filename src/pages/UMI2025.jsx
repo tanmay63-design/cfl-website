@@ -1,7 +1,7 @@
 import ArticleLayout from '../components/ArticleLayout/ArticleLayout.jsx'
-import umi1 from '../assets/UMI_1.jpg'
-import umi2 from '../assets/UMI_2.jpg'
-import umi3 from '../assets/UMI_3.jpg'
+import umi1 from '../assets/UMI_1.webp'
+import umi2 from '../assets/UMI_2.webp'
+import umi3 from '../assets/UMI_3.webp'
 
 function UMI2025() {
   return (

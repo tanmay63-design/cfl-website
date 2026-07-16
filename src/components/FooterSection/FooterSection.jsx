@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import logo from '../../assets/logo.jpg'
+import logo from '../../assets/logo.webp'
 import facebook from '../../assets/facebook.svg'
 import linkedin from '../../assets/linkedin.svg'
 import instagram from '../../assets/instagram.svg'
