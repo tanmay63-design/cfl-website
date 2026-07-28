@@ -3,13 +3,19 @@ import { Link, NavLink } from 'react-router-dom'
 import logo from '../../assets/logo.webp'
 import './Header.css'
 
+/* Full menu is kept here in code. Set `visible: false` to hide an item
+   from the rendered nav without removing it — flip back to show it again. */
 const NAV_ITEMS = [
-  { label: 'Projects', to: '/projects' },
-  { label: 'Research Areas', to: '/research-areas' },
-  { label: 'Team', to: '/team' },
-  { label: 'Recent Updates', to: '/recent-updates' },
-  { label: 'Contact Us', to: '/contact-us' },
+  { label: 'Projects', to: '/projects', visible: false },
+  { label: 'Research Areas', to: '/research-areas', visible: false },
+  { label: 'Team', to: '/team', visible: false },
+  { label: 'Recent Updates', to: '/recent-updates', visible: false },
+  { label: 'COEUPD', to: '/coeupd' },
+  { label: 'Contact Us', to: '/contact-us', visible: false },
 ]
+
+/* Only items not explicitly hidden are rendered. */
+const VISIBLE_NAV_ITEMS = NAV_ITEMS.filter((item) => item.visible !== false)
 
 /* Material "arrow_outward" (↗). */
 function ArrowOutward({ className }) {
@@ -45,7 +51,7 @@ function Header() {
 
         <nav className="header__nav" aria-label="Primary">
           <ul className="header__nav-list">
-            {NAV_ITEMS.map((item) => (
+            {VISIBLE_NAV_ITEMS.map((item) => (
               <li key={item.label}>
                 <NavLink
                   to={item.to}
@@ -81,7 +87,7 @@ function Header() {
         aria-label="Mobile"
       >
         <ul className="header__menu-list">
-          {NAV_ITEMS.map((item) => (
+          {VISIBLE_NAV_ITEMS.map((item) => (
             <li key={item.label}>
               <NavLink
                 className="header__menu-item"

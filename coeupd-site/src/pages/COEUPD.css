@@ -1,0 +1,1765 @@
+/* =====================================================================
+   COEUPD page styles
+   Prefix: cu-   (avoids collisions with global / component styles)
+   Base values target Laptop (1024–1599px); breakpoints override below.
+   ===================================================================== */
+
+/* -----------------------------------------------------------------------
+   Page scope — white background + Inter font, local to /coeupd only.
+   Overriding the design tokens here cascades to every cu- element (and
+   the shared Header/Footer while on this page) without touching CFL home.
+   ----------------------------------------------------------------------- */
+.cu-page {
+  --color-bg: #ffffff;
+  --font-base: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  background: #ffffff;
+}
+
+/* -----------------------------------------------------------------------
+   Hero
+   ----------------------------------------------------------------------- */
+.cu-hero {
+  margin-top: 150px;
+}
+
+.cu-hero__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+
+.cu-hero__text {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+/* "Welcome to" + title row grouped tighter (Frame 470) */
+.cu-hero__headgroup {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* COE-UPD heading beside its full form, bottom-aligned (Frame 472) */
+.cu-hero__titlerow {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.cu-hero__eyebrow {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: 42px;
+  font-weight: 600;
+  line-height: 100%;
+  letter-spacing: -0.03em;
+  color: #294a62;
+}
+
+.cu-hero__heading {
+  position: relative;
+  flex: 0 0 auto;
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: 90px;
+  font-weight: 700;
+  line-height: 100%;
+  letter-spacing: -0.03em;
+
+  /* Image-filled text with 8% black overlay */
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.08)),
+    url('../assets/image 201.jpg');
+  background-size: cover, cover;
+  background-position: center, center;
+  background-repeat: no-repeat, no-repeat;
+  background-blend-mode: multiply;
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+@supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+  .cu-hero__heading {
+    background: none;
+    color: var(--color-heading);
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+/* Expanded full form — sits beside the COE-UPD heading (Frame 472) */
+.cu-hero__fullform {
+  margin: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: var(--font-base);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 131%;
+  letter-spacing: -0.01em;
+  color: rgba(0, 0, 0, 0.76);
+}
+
+/* Description paragraph + About Us button on one row (Frame 469) */
+.cu-hero__lead {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+.cu-hero__subtext {
+  margin: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 1080px;
+  font-family: var(--font-base);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 128%;
+  letter-spacing: -0.01em;
+  color: #051d2f;
+}
+
+.cu-hero__cta {
+  flex: 0 0 auto;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 24px;
+  background: #0b4e80;
+  color: #ffffff;
+  font-family: var(--font-base);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 100%;
+  letter-spacing: -0.02em;
+  width: fit-content;
+  transition: opacity 150ms ease;
+}
+
+.cu-hero__cta:hover {
+  opacity: 0.88;
+}
+
+.cu-hero__cta-arrow {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+}
+
+/* -----------------------------------------------------------------------
+   Carousel
+   ----------------------------------------------------------------------- */
+.cu-carousel-wrapper {
+  width: 100%;
+}
+
+.cu-carousel {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  margin: 0;
+}
+
+.cu-carousel__track {
+  display: flex;
+  transition: transform 420ms ease;
+  will-change: transform;
+}
+
+.cu-carousel__slide {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+.cu-carousel__img {
+  display: block;
+  width: 100%;
+  /* Match the banner artwork ratio (1920×600) so the full banner shows
+     at the current full width, with height scaling to fit. */
+  aspect-ratio: 1920 / 600;
+  object-fit: cover;
+}
+
+/* Arrow buttons */
+.cu-carousel__btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(248, 245, 239, 0.92);
+  border: 1px solid #a0a0a0;
+  color: var(--color-heading);
+  cursor: pointer;
+  z-index: 2;
+  transition: background 200ms ease, border-color 200ms ease;
+}
+
+.cu-carousel__btn:hover {
+  background: #f8f5ef;
+  border-color: var(--color-heading);
+}
+
+.cu-carousel__btn--prev {
+  left: 20px;
+}
+
+.cu-carousel__btn--next {
+  right: 20px;
+}
+
+  @media (max-width: 767px) {
+    .cu-carousel__btn {
+      display: none;
+    }
+
+    .cu-carousel__img {
+      aspect-ratio: auto;
+      width: 100%;
+      height: auto;
+    }
+  }
+.cu-strip {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-top: 96px;
+  height: 64px;
+  background: #051d2f;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.cu-strip__track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  animation: cu-strip-scroll 35s linear infinite;
+}
+
+.cu-strip:hover .cu-strip__track {
+  animation-play-state: paused;
+}
+
+/* Each copy carries its own right gap so a -50% shift lands exactly one
+   set over — seamless loop. */
+.cu-strip__item {
+  flex: 0 0 auto;
+  margin-right: 48px;
+  white-space: nowrap;
+  font-family: var(--font-base);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0.02em;
+  color: #f8f5ef;
+}
+
+@keyframes cu-strip-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cu-strip__track {
+    animation: none;
+  }
+}
+
+/* -----------------------------------------------------------------------
+   Our Partners (full-width marquee of black rectangles)
+   ----------------------------------------------------------------------- */
+.cu-partners {
+  margin-top: 200px;
+}
+
+.cu-partners__heading {
+  margin: 0 0 56px;
+  font-family: var(--font-base);
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 100%;
+  letter-spacing: -0.03em;
+  color: #294a62;
+}
+
+/* Full-bleed track */
+.cu-partners__marquee {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  overflow: hidden;
+}
+
+.cu-partners__track {
+  display: flex;
+  width: max-content;
+  animation: cu-marquee 32s linear infinite;
+}
+
+.cu-partners:hover .cu-partners__track {
+  animation-play-state: paused;
+}
+
+/* Each item reserves its own width + right gap so a -50% shift lands
+   exactly one full set over — seamless loop. */
+.cu-partners__item {
+  flex: 0 0 auto;
+  width: 150px;
+  height: 150px;
+  margin-right: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #e4e9ee;
+}
+
+.cu-partners__item img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+@keyframes cu-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cu-partners__track {
+    animation: none;
+  }
+}
+
+/* -----------------------------------------------------------------------
+   Courses (image cards — same visual language as the CFL research cards)
+   ----------------------------------------------------------------------- */
+.cu-courses {
+  margin-top: 200px;
+}
+
+.cu-courses__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 72px;
+}
+
+/* Section header: heading on the left, button on the right */
+.cu-courses__header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+.cu-courses__heading {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 100%;
+  letter-spacing: -0.03em;
+  color: #294a62;
+}
+
+.cu-courses__button {
+  flex: 0 0 auto;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 10px 24px;
+  background: #0b4e80;
+  color: #ffffff;
+  font-family: var(--font-base);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 100%;
+  letter-spacing: -0.02em;
+  transition: opacity 150ms ease;
+}
+
+.cu-courses__button:hover {
+  opacity: 0.9;
+}
+
+.cu-courses__grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 64px;
+  width: 100%;
+}
+
+.cu-course-card {
+  position: relative;
+  flex: 1 1 calc(50% - 32px);
+  min-width: 0;
+  height: 426px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  overflow: hidden;
+  color: #ffffff;
+}
+
+.cu-course-card__image {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform 350ms ease;
+  will-change: transform;
+}
+
+.cu-course-card__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 21.15%, #000000 89.42%);
+}
+
+.cu-course-card:hover .cu-course-card__image {
+  transform: scale(1.06);
+}
+
+.cu-course-card__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.cu-course-card__title {
+  margin: 0;
+  font-family: var(--font-base);
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 120%;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.cu-course-card__desc {
+  margin: 0;
+  max-width: 460px;
+  font-family: var(--font-base);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 165%;
+  letter-spacing: -0.01em;
+  color: #c8c8c8;
+}
+
+.cu-course-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 4px;
+}
+
+.cu-course-card__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid #ffffff;
+  font-family: var(--font-base);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 100%;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+}
+
+.cu-course-card__link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 2px;
+  background: #ffffff;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 250ms ease;
+}
+
+.cu-course-card__link:hover::after {
+  transform: scaleX(1);
+}
+
+.cu-course-card__link-arrow {
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
+  transition: transform 250ms ease;
+}
+
+.cu-course-card__link:hover .cu-course-card__link-arrow {
+  transform: rotate(45deg);
+}
+
+/* -----------------------------------------------------------------------
+   Latest Coming Events (bordered full-width card, no fill)
+   ----------------------------------------------------------------------- */
+.cu-events {
+  margin-top: 200px;
+}
+
+.cu-events__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.cu-events__heading {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 100%;
+  letter-spacing: -0.03em;
+  color: #294a62;
+}
+
+.cu-events__list {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.cu-event-card {
+  width: 100%;
+  border: 1px solid var(--color-heading);
+  padding: 40px 48px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+  transition: background 200ms ease;
+}
+
+.cu-event-card:hover {
+  background: rgba(50, 50, 50, 0.035);
+}
+
+.cu-event-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.cu-event-card__title {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 120%;
+  letter-spacing: -0.02em;
+  color: var(--color-heading);
+}
+
+.cu-event-card__subtext {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 150%;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+}
+
+.cu-event-card__date {
+  margin: 4px 0 0;
+  font-family: var(--font-base);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 100%;
+  letter-spacing: 0.05em;
+  color: var(--color-heading);
+}
+
+/* Project status line: "Status: ON GOING" */
+.cu-event-card__status {
+  margin: 4px 0 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-base);
+  font-size: 15px;
+  line-height: 100%;
+}
+
+.cu-event-card__status-label {
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--color-text);
+}
+
+.cu-event-card__status-value {
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--color-heading);
+}
+
+.cu-event-card__links {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.cu-event-card__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--color-heading);
+  font-family: var(--font-base);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 100%;
+  letter-spacing: 0.02em;
+  color: var(--color-heading);
+  white-space: nowrap;
+}
+
+.cu-event-card__link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 2px;
+  background: var(--color-heading);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 250ms ease;
+}
+
+.cu-event-card__link:hover::after {
+  transform: scaleX(1);
+}
+
+.cu-event-card__link-arrow {
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
+  transition: transform 250ms ease;
+}
+
+.cu-event-card__link:hover .cu-event-card__link-arrow {
+  transform: rotate(45deg);
+}
+
+/* -----------------------------------------------------------------------
+   Projects (mirrors the main-site ProjectsSection exactly)
+   ----------------------------------------------------------------------- */
+.cu-projects {
+  margin-top: 200px;
+}
+
+.cu-projects__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 72px;
+}
+
+.cu-projects__header {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.cu-projects__heading {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0.01em;
+  color: var(--color-heading);
+}
+
+.cu-projects__subtext {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 200%;
+  letter-spacing: 0.02em;
+  color: var(--color-text);
+}
+
+.cu-projects__list {
+  --row-gap: 72px;
+  display: flex;
+  flex-direction: column;
+}
+
+.cu-project-row {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  align-items: center;
+  padding-block: calc(var(--row-gap) / 2);
+}
+
+.cu-project-row + .cu-project-row {
+  border-top: 1px solid #979797;
+}
+
+.cu-project-row:first-child {
+  padding-top: 0;
+}
+
+.cu-project-row:last-child {
+  padding-bottom: 0;
+}
+
+.cu-project__image {
+  flex: 0 0 335px;
+  width: 335px;
+  height: 246px;
+  object-fit: cover;
+  display: block;
+}
+
+.cu-project__content {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+}
+
+.cu-project__title-col {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.cu-project__title {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0.01em;
+  color: var(--color-heading);
+}
+
+.cu-project__desc-col {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.cu-project__desc {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 200%;
+  letter-spacing: 0.02em;
+  color: var(--color-text);
+}
+
+.cu-project__learn-more {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--color-heading);
+  font-family: var(--font-base);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 100%;
+  letter-spacing: 0.02em;
+  color: var(--color-heading);
+}
+
+.cu-project__learn-more::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 2px;
+  background: var(--color-heading);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 250ms ease;
+}
+
+.cu-project__learn-more:hover::after {
+  transform: scaleX(1);
+}
+
+.cu-project__arrow {
+  flex: 0 0 auto;
+  width: 12px;
+  height: 12px;
+  transition: transform 250ms ease;
+}
+
+.cu-project__learn-more:hover .cu-project__arrow {
+  transform: rotate(45deg);
+}
+
+.cu-projects__footer {
+  display: flex;
+  justify-content: center;
+}
+
+.cu-projects__button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  width: 269px;
+  height: 44px;
+  padding: 10px 24px;
+  background: var(--color-heading);
+  color: #ffffff;
+  font-family: var(--font-base);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 100%;
+  letter-spacing: 0.02em;
+  transition: opacity 150ms ease;
+}
+
+.cu-projects__button:hover {
+  opacity: 0.9;
+}
+
+/* -----------------------------------------------------------------------
+   Gallery
+   ----------------------------------------------------------------------- */
+.cu-gallery {
+  margin-top: 200px;
+}
+
+.cu-gallery__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.cu-gallery__heading {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 100%;
+  letter-spacing: -0.03em;
+  color: #294a62;
+}
+
+.cu-gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.cu-gallery__item {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--color-heading);
+}
+
+.cu-gallery__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 350ms ease;
+}
+
+.cu-gallery__item:hover .cu-gallery__img {
+  transform: scale(1.05);
+}
+
+/* Dark gradient so the caption stays legible over any photo */
+.cu-gallery__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.78) 100%);
+}
+
+.cu-gallery__caption {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 18px;
+  font-family: var(--font-base);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 130%;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.cu-gallery__footer {
+  display: flex;
+  justify-content: center;
+}
+
+.cu-gallery__btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  width: 200px;
+  height: 44px;
+  padding: 10px 24px;
+  background: #0b4e80;
+  color: #ffffff;
+  font-family: var(--font-base);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 100%;
+  letter-spacing: -0.02em;
+  border: none;
+  cursor: pointer;
+  transition: opacity 150ms ease;
+}
+
+.cu-gallery__btn:hover {
+  opacity: 0.9;
+}
+
+/* -----------------------------------------------------------------------
+   How to Apply (two bordered cards side by side)
+   ----------------------------------------------------------------------- */
+.cu-apply {
+  margin-top: 200px;
+}
+
+.cu-apply__inner {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+  align-items: stretch;
+}
+
+.cu-apply__card {
+  border: 1px solid var(--color-heading);
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.cu-apply__title {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 120%;
+  letter-spacing: -0.02em;
+  color: var(--color-heading);
+}
+
+.cu-apply__lines {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cu-apply__line {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 160%;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+}
+
+.cu-apply__inline-link {
+  color: var(--color-heading);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: opacity 200ms ease;
+}
+
+.cu-apply__inline-link:hover {
+  opacity: 0.7;
+}
+
+.cu-apply__blocks {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.cu-apply__block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cu-apply__block-label {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 145%;
+  letter-spacing: -0.02em;
+  color: var(--color-heading);
+}
+
+.cu-apply__follow {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 150%;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+}
+
+.cu-apply__url {
+  width: fit-content;
+  max-width: 100%;
+  font-family: var(--font-base);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 150%;
+  letter-spacing: -0.01em;
+  color: var(--color-heading);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  word-break: break-all;
+  transition: opacity 200ms ease;
+}
+
+.cu-apply__url:hover {
+  opacity: 0.7;
+}
+
+/* -----------------------------------------------------------------------
+   Footer
+   ----------------------------------------------------------------------- */
+.cu-footer {
+  margin-top: 200px;
+  background: #0b4e80;
+  color: #ffffff;
+}
+
+.cu-footer__content {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 64px;
+  padding-top: 72px;
+  padding-bottom: 72px;
+}
+
+/* Brand identity block */
+.cu-footer__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  flex: 1 1 420px;
+  min-width: 0;
+}
+
+.cu-footer__brand-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 22px;
+}
+
+.cu-footer__logo {
+  flex: 0 0 auto;
+  width: 88px;
+  height: 88px;
+  object-fit: contain;
+  /* Blue line-art logo → white for the dark footer */
+  filter: brightness(0) invert(1);
+}
+
+.cu-footer__brand-title {
+  max-width: 260px;
+  font-family: var(--font-base);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 122%;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.cu-footer__brand-rule {
+  align-self: stretch;
+  width: 1px;
+  min-height: 72px;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.cu-footer__brand-inst {
+  font-family: var(--font-base);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.cu-footer__address {
+  margin: 0;
+  white-space: pre-line;
+  font-family: var(--font-base);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 175%;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Quick links (two columns) */
+.cu-footer__quicklinks {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  flex: 1 1 auto;
+}
+
+.cu-footer__heading {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 100%;
+  color: #ffffff;
+}
+
+.cu-footer__link-cols {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 48px 64px;
+}
+
+.cu-footer__link-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 150px;
+}
+
+.cu-footer__link {
+  width: fit-content;
+  font-family: var(--font-base);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 120%;
+  color: rgba(255, 255, 255, 0.85);
+  transition: color 200ms ease, transform 200ms ease;
+}
+
+.cu-footer__link:hover {
+  color: #ffffff;
+  transform: translateX(4px);
+}
+
+/* Socials */
+.cu-footer__socials {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 20px;
+  flex: 0 0 auto;
+}
+
+.cu-footer__social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  transition: transform 200ms ease, opacity 200ms ease;
+}
+
+.cu-footer__social-link:hover {
+  transform: translateY(-2px);
+  opacity: 0.85;
+}
+
+/* -----------------------------------------------------------------------
+   Large Desktop: 1600px+
+   ----------------------------------------------------------------------- */
+@media (min-width: 1600px) {
+  .cu-hero__eyebrow {
+    font-size: 52px;
+  }
+
+  .cu-hero__heading {
+    font-size: 120px;
+  }
+
+  .cu-hero__fullform {
+    font-size: 32px;
+  }
+
+  .cu-hero__subtext {
+    font-size: 22px;
+  }
+
+  .cu-partners__heading {
+    font-size: 48px;
+  }
+
+  .cu-partners__item {
+    width: 170px;
+    height: 170px;
+    margin-right: 56px;
+  }
+
+  .cu-projects__inner {
+    gap: 96px;
+  }
+
+  .cu-projects__list {
+    --row-gap: 96px;
+  }
+
+  .cu-project__image {
+    flex-basis: 429px;
+    width: 429px;
+    height: 315px;
+  }
+}
+
+/* -----------------------------------------------------------------------
+   Tablet: 768–1023px
+   ----------------------------------------------------------------------- */
+@media (max-width: 1023px) {
+  .cu-hero {
+    margin-top: 96px;
+  }
+
+  .cu-hero__inner {
+    gap: 48px;
+  }
+
+  .cu-hero__eyebrow {
+    font-size: 34px;
+  }
+
+  .cu-hero__titlerow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .cu-hero__heading {
+    font-size: clamp(56px, 8vw, 76px);
+  }
+
+  .cu-hero__fullform {
+    font-size: 22px;
+  }
+
+  .cu-hero__lead {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  .cu-hero__subtext {
+    max-width: 100%;
+    font-size: 18px;
+  }
+
+  .cu-hero__cta {
+    font-size: 18px;
+  }
+
+  .cu-strip {
+    margin-top: 72px;
+    height: 56px;
+  }
+
+  .cu-strip__item {
+    margin-right: 40px;
+    font-size: 20px;
+  }
+
+  .cu-carousel,
+  .cu-carousel-wrapper,
+  .cu-carousel__slide,
+  .cu-carousel__img {
+    width: 100vw;
+    max-width: 100vw;
+    margin-left: calc(50% - 50vw);
+  }
+
+  .cu-carousel__img {
+    aspect-ratio: auto;
+    width: 100%;
+    height: auto;
+  }
+
+  .cu-partners {
+    margin-top: 120px;
+  }
+
+  .cu-partners__heading {
+    font-size: 36px;
+  }
+
+  .cu-courses {
+    margin-top: 120px;
+  }
+
+  .cu-courses__inner {
+    gap: 56px;
+  }
+
+  .cu-courses__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  .cu-courses__heading {
+    font-size: 36px;
+  }
+
+  .cu-courses__button {
+    font-size: 17px;
+  }
+
+  .cu-courses__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+  }
+
+  .cu-course-card {
+    height: 400px;
+    padding: 22px;
+  }
+
+  .cu-course-card__title {
+    font-size: 20px;
+  }
+
+  .cu-events {
+    margin-top: 120px;
+  }
+
+  .cu-events__heading {
+    font-size: 36px;
+  }
+
+  .cu-event-card {
+    padding: 32px 36px;
+    gap: 32px;
+  }
+
+  .cu-event-card__title {
+    font-size: 22px;
+  }
+
+  .cu-projects {
+    margin-top: 120px;
+  }
+
+  .cu-projects__inner {
+    gap: 56px;
+  }
+
+  .cu-projects__list {
+    --row-gap: 56px;
+  }
+
+  .cu-projects__heading {
+    font-size: 36px;
+  }
+
+  .cu-project-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+  }
+
+  .cu-project__image {
+    flex: none;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 429 / 315;
+  }
+
+  .cu-project__content {
+    width: 100%;
+    flex-direction: row;
+    gap: 24px;
+  }
+
+  .cu-project__title-col {
+    justify-content: flex-start;
+  }
+
+  .cu-project__desc {
+    font-size: 17px;
+    line-height: 180%;
+  }
+
+  .cu-gallery {
+    margin-top: 120px;
+  }
+
+  .cu-gallery__heading {
+    font-size: 36px;
+  }
+
+  .cu-gallery__grid {
+    gap: 12px;
+  }
+
+  .cu-apply {
+    margin-top: 120px;
+  }
+
+  .cu-apply__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .cu-apply__card {
+    padding: 40px;
+  }
+
+  .cu-apply__title {
+    font-size: 24px;
+  }
+
+  .cu-footer__content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 48px;
+  }
+
+  .cu-footer__brand {
+    flex: 1 1 auto;
+  }
+
+  .cu-footer__socials {
+    align-self: flex-start;
+  }
+}
+
+/* -----------------------------------------------------------------------
+   Phone: 0–767px
+   ----------------------------------------------------------------------- */
+@media (max-width: 767px) {
+  .cu-hero {
+    margin-top: 72px;
+  }
+
+  .cu-hero__inner {
+    gap: 36px;
+  }
+
+  .cu-hero__text {
+    gap: 18px;
+  }
+
+  .cu-hero__eyebrow {
+    font-size: 28px;
+  }
+
+  .cu-hero__heading {
+    font-size: clamp(44px, 14vw, 64px);
+  }
+
+  .cu-hero__fullform {
+    font-size: 17px;
+  }
+
+  .cu-hero__subtext {
+    font-size: 16px;
+  }
+
+  .cu-hero__cta {
+    font-size: 16px;
+    padding: 12px 20px;
+  }
+
+  .cu-carousel__btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .cu-strip {
+    margin-top: 56px;
+    height: 48px;
+  }
+
+  .cu-strip__item {
+    margin-right: 32px;
+    font-size: 16px;
+  }
+
+  .cu-partners {
+    margin-top: 96px;
+  }
+
+  .cu-partners__heading {
+    font-size: 32px;
+    line-height: 110%;
+    margin-bottom: 40px;
+  }
+
+  .cu-partners__item {
+    width: 120px;
+    height: 120px;
+    margin-right: 32px;
+    padding: 14px;
+  }
+
+  .cu-courses {
+    margin-top: 96px;
+  }
+
+  .cu-courses__inner {
+    gap: 40px;
+  }
+
+  .cu-courses__heading {
+    font-size: 32px;
+    line-height: 110%;
+  }
+
+  .cu-courses__grid {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .cu-course-card {
+    flex: 0 0 auto;
+    height: 380px;
+    padding: 20px;
+  }
+
+  .cu-course-card__title {
+    font-size: 18px;
+    line-height: 118%;
+  }
+
+  .cu-events {
+    margin-top: 96px;
+  }
+
+  .cu-events__inner {
+    gap: 40px;
+  }
+
+  .cu-events__heading {
+    font-size: 32px;
+    line-height: 110%;
+  }
+
+  .cu-event-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 28px 24px;
+    gap: 28px;
+  }
+
+  .cu-event-card__title {
+    font-size: 20px;
+  }
+
+  .cu-event-card__links {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 20px 24px;
+  }
+
+  .cu-projects {
+    margin-top: 96px;
+  }
+
+  .cu-projects__inner {
+    gap: 40px;
+  }
+
+  .cu-projects__heading {
+    font-size: 32px;
+    line-height: 110%;
+  }
+
+  .cu-projects__subtext {
+    font-size: 16px;
+  }
+
+  .cu-projects__list {
+    --row-gap: 40px;
+  }
+
+  .cu-project-row {
+    gap: 24px;
+  }
+
+  .cu-project__content {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .cu-project__title-col {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .cu-project__desc-col {
+    width: 100%;
+    gap: 20px;
+  }
+
+  .cu-project__desc {
+    font-size: 16px;
+    line-height: 175%;
+  }
+
+  .cu-projects__footer {
+    justify-content: flex-start;
+  }
+
+  .cu-projects__button {
+    width: 100%;
+    max-width: 269px;
+    font-size: 16px;
+  }
+
+  .cu-gallery {
+    margin-top: 96px;
+  }
+
+  .cu-gallery__inner {
+    gap: 40px;
+  }
+
+  .cu-gallery__heading {
+    font-size: 32px;
+    line-height: 110%;
+  }
+
+  .cu-gallery__grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .cu-gallery__caption {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 125%;
+    letter-spacing: -0.01em;
+  }
+
+  .cu-gallery__btn {
+    width: 100%;
+    max-width: 200px;
+    font-size: 16px;
+  }
+
+  .cu-apply {
+    margin-top: 96px;
+  }
+
+  .cu-apply__card {
+    padding: 28px 24px;
+    gap: 24px;
+  }
+
+  .cu-apply__title {
+    font-size: 22px;
+  }
+
+  .cu-apply__line,
+  .cu-apply__block-label {
+    font-size: 16px;
+  }
+
+  .cu-apply__url {
+    font-size: 15px;
+  }
+
+  .cu-footer {
+    margin-top: 96px;
+  }
+
+  .cu-footer__content {
+    gap: 40px;
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+
+  .cu-footer__brand-row {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .cu-footer__brand-rule {
+    display: none;
+  }
+
+  .cu-footer__link-cols {
+    gap: 28px 40px;
+  }
+
+  .cu-footer__heading {
+    font-size: 20px;
+  }
+}

@@ -1,0 +1,184 @@
+/* =====================================================================
+   Our People page  (prefix: op-)
+   Lives inside .cu-page (white bg + Inter). Base = desktop; breakpoints
+   below.
+   ===================================================================== */
+
+.op {
+  margin-top: 72px;
+  margin-bottom: 160px;
+}
+
+.op__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 48px;
+}
+
+.op__heading {
+  margin: 0;
+  align-self: stretch;
+  font-family: var(--font-base);
+  font-size: 44px;
+  font-weight: 600;
+  line-height: 100%;
+  letter-spacing: -0.02em;
+  color: var(--color-heading);
+}
+
+/* Faculty banner */
+.op__banner {
+  width: 100%;
+  aspect-ratio: 1320 / 470;
+  object-fit: cover;
+  display: block;
+}
+
+/* Faculty Directory card */
+.op__card {
+  box-sizing: border-box;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 48px;
+  border: 1px solid #a2b4c2;
+  transition: background 200ms ease, border-color 200ms ease;
+}
+
+.op__card:hover {
+  background: rgba(11, 78, 128, 0.03);
+  border-color: #0b4e80;
+}
+
+.op__card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.op__card-titlerow {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+.op__card-person {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  color: #051d2f;
+}
+
+.op__card-title {
+  font-family: var(--font-base);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 100%;
+  letter-spacing: -0.01em;
+  color: #051d2f;
+}
+
+.op__card-desc {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 145%;
+  letter-spacing: -0.01em;
+  color: #596873;
+}
+
+.op__card-arrow {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  color: #051d2f;
+  transition: transform 250ms ease;
+}
+
+.op__card:hover .op__card-arrow {
+  transform: rotate(45deg);
+}
+
+/* -----------------------------------------------------------------------
+   Large Desktop: 1600px+
+   ----------------------------------------------------------------------- */
+@media (min-width: 1600px) {
+  .op__heading {
+    font-size: 52px;
+  }
+}
+
+/* -----------------------------------------------------------------------
+   Tablet: 768 – 1023px
+   ----------------------------------------------------------------------- */
+@media (max-width: 1023px) {
+  .op {
+    margin-top: 56px;
+    margin-bottom: 120px;
+  }
+
+  .op__inner {
+    gap: 36px;
+  }
+
+  .op__heading {
+    font-size: 36px;
+  }
+
+  .op__card {
+    padding: 36px;
+  }
+
+  .op__card-title {
+    font-size: 22px;
+  }
+}
+
+/* -----------------------------------------------------------------------
+   Phone: 0 – 767px
+   ----------------------------------------------------------------------- */
+@media (max-width: 767px) {
+  .op {
+    margin-top: 40px;
+    margin-bottom: 96px;
+  }
+
+  .op__inner {
+    gap: 28px;
+  }
+
+  .op__heading {
+    font-size: 30px;
+  }
+
+  /* Banner gets a touch taller so a group photo isn't over-cropped */
+  .op__banner {
+    aspect-ratio: 16 / 10;
+  }
+
+  .op__card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 24px;
+  }
+
+  .op__card-title {
+    font-size: 20px;
+  }
+
+  .op__card-desc {
+    font-size: 16px;
+  }
+
+  .op__card-arrow {
+    align-self: flex-end;
+  }
+}
