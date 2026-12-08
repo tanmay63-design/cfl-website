@@ -6,12 +6,12 @@ import './Header.css'
 /* Full menu is kept here in code. Set `visible: false` to hide an item
    from the rendered nav without removing it — flip back to show it again. */
 const NAV_ITEMS = [
-  { label: 'Projects', to: '/projects', visible: false },
-  { label: 'Research Areas', to: '/research-areas', visible: false },
-  { label: 'Team', to: '/team', visible: false },
-  { label: 'Recent Updates', to: '/recent-updates', visible: false },
-  { label: 'COEUPD', to: '/coeupd' },
-  { label: 'Contact Us', to: '/contact-us', visible: false },
+  { label: 'Projects', to: '/projects' },
+  { label: 'Research Areas', to: '/research-areas' },
+  { label: 'Team', to: '/team' },
+  { label: 'Recent Updates', to: '/recent-updates' },
+  { label: 'COEUPD', to: '/coeupd', visible: false },
+  { label: 'Contact Us', to: '/contact-us' },
 ]
 
 /* Only items not explicitly hidden are rendered. */
