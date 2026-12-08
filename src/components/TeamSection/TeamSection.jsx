@@ -9,16 +9,11 @@ import krati from '../../assets/Krati Sharma.webp'
 import jayesh from '../../assets/Jayesh.webp'
 import arnish from '../../assets/Arnish.webp'
 import munfed from '../../assets/Munfed.webp'
-import kiran from '../../assets/Kiran.webp'
-import priya from '../../assets/Priya.webp'
-import dhuruvaloshini from '../../assets/Dhuruvaloshini.webp'
 import aditi from '../../assets/Aditi.webp'
 import sneha from '../../assets/Sneha.webp'
 import subhajit from '../../assets/subhajit.webp'
-import sahil from '../../assets/Sahil.webp'
-import ashirbad from '../../assets/Ashirbad.webp'
 import tanmay from '../../assets/Tanmay.webp'
-import hardik from '../../assets/Hardik.webp'
+import abhijit from '../../assets/Abhijit.jpg'
 import ashutosh from '../../assets/Ashutosh.webp'
 import deepankar from '../../assets/deepankar.webp'
 import './TeamSection.css'
@@ -79,21 +74,16 @@ const teamSections = [
       { name: 'Arnish Baruah', role: 'Designation : Software Engineer', image: arnish },
       { name: 'Munfed Ali', role: 'Designation : Software Engineer', image: munfed },
       { name: 'Deepankar Nayek', role: 'Designation : Software Developer', image: deepankar },
-      { name: 'Kiran Chavan', role: 'Designation : Architect', image: kiran },
-      { name: 'Priya R', role: 'Designation : Urban Planner', image: priya },
-      { name: 'Dhuruvaloshini', role: 'Designation : Landscape Architect', image: dhuruvaloshini },
       { name: 'Aditi Gupta', role: 'Designation : Urban Planner', image: aditi },
       { name: 'Sneha Sahni', role: 'Designation : Urban Planner', image: sneha },
       { name: 'Subhajit Nayek', role: 'Designation : Operations', image: subhajit },
-      { name: 'Sahil Soni', role: 'Designation : Mobile Developer', image: sahil },
-      { name: 'Ashirbad Rath', role: 'Designation : Urban Planner', image: ashirbad },
       { name: 'Tanmay Pendse', role: 'Designation : UI/UX/Product Designer', image: tanmay },
+      { name: 'Abhijit', role: 'Designation : E-Bicycle Specialist', image: abhijit },
     ],
   },
   {
     title: 'Interns',
     members: [
-      { name: 'Hardik Shandilya', role: 'Designation : Software Developer Intern', image: hardik },
       { name: 'Ashutosh Maurya', role: 'Designation : Software Developer Intern', image: ashutosh },
     ],
   },
