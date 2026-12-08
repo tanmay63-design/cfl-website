@@ -78,7 +78,7 @@ const teamSections = [
       { name: 'Sneha Sahni', role: 'Designation : Urban Planner', image: sneha },
       { name: 'Subhajit Nayek', role: 'Designation : Operations', image: subhajit },
       { name: 'Tanmay Pendse', role: 'Designation : UI/UX/Product Designer', image: tanmay },
-      { name: 'Abhijit', role: 'Designation : E-Bicycle Specialist', image: abhijit },
+      { name: 'Abhijit Dey', role: 'Designation : E-Bicycle Specialist', image: abhijit },
     ],
   },
   {
