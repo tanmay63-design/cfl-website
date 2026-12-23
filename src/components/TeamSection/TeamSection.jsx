@@ -5,7 +5,6 @@ import natasha from '../../assets/Natasha.webp'
 import shinjini from '../../assets/Shinjini.webp'
 import swaraj from '../../assets/Swaraj Bose.webp'
 import macha from '../../assets/Macha Bala Eswari.webp'
-import krati from '../../assets/Krati Sharma.webp'
 import jayesh from '../../assets/Jayesh.webp'
 import arnish from '../../assets/Arnish.webp'
 import munfed from '../../assets/Munfed.webp'
@@ -72,7 +71,6 @@ const teamSections = [
   {
     title: 'Project Staff',
     members: [
-      { name: 'Krati Sharma', role: 'Designation : Project Manager', image: krati },
       { name: 'Jayesh Dubey', role: 'Designation : Software Engineer', image: jayesh },
       { name: 'Arnish Baruah', role: 'Designation : Software Engineer', image: arnish },
       { name: 'Munfed Ali', role: 'Designation : Software Engineer', image: munfed },
