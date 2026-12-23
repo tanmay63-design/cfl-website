@@ -16,6 +16,7 @@ import tanmay from '../../assets/Tanmay.webp'
 import abhijit from '../../assets/Abhijit.jpg'
 import rahul from '../../assets/rahul.jpg'
 import deepak from '../../assets/Deepak.jpg'
+import sourav from '../../assets/Sourav.png'
 import ashutosh from '../../assets/Ashutosh.webp'
 import deepankar from '../../assets/deepankar.webp'
 import './TeamSection.css'
@@ -83,6 +84,7 @@ const teamSections = [
       { name: 'Abhijit Dey', role: 'Designation : E-Bicycle Specialist', image: abhijit },
       { name: 'Rahul Mandal', role: 'Designation : Architect', image: rahul },
       { name: 'Deepak Sonar', role: 'Designation : Architect', image: deepak },
+      { name: 'Sourav Paria', role: 'Designation : Operations', image: sourav },
     ],
   },
   {
